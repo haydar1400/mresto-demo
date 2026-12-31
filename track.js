@@ -282,21 +282,11 @@
     
     // Share functions
     window.shareTelegram = function(orderId) {
-        return shareTelegramOrder(orderId, currentLang);
+        return shareSavedOrder('telegram', orderId, currentLang);
     };
 
     window.shareWhatsApp = function(orderId) {
-        if (!orderId) return;
-        
-        fetch(`/api/orders/draft_message?order_id=${encodeURIComponent(orderId)}&lang=${currentLang}`)
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    const url = `https://wa.me/?text=${encodeURIComponent(data.message)}`;
-                    window.open(url, '_blank');
-                }
-            })
-            .catch(console.error);
+        return shareSavedOrder('whatsapp', orderId, currentLang);
     };
     
     // Cleanup on page unload

@@ -2493,70 +2493,59 @@ function buildOrderMessage(details = getCheckoutDetails()) {
     return msg;
 }
 
-async function generateOrderMessage() {
-    const validationResult = await apiCalculateCart(cart);
-    if (!validationResult.success) {
-        const errorMsg = await apiGetErrorMessage(validationResult.error, currentLang);
-        throw new Error(errorMsg);
-    }
-    return buildOrderMessage();
-}
-
-async function selectChannel(channel) {
+function selectChannel(channel) {
     selectedChannel = channel;
     document.querySelectorAll('.channel-btn').forEach(button => button.classList.remove('selected'));
     document.querySelector(`.channel-btn[data-channel="${channel}"]`).classList.add('selected');
 
-    const preview = document.getElementById('checkoutPreview');
-    const textarea = document.getElementById('orderMessage');
+    const details = validateCheckoutDetails();
+    if (!details) return;
     try {
-        if (channel === 'telegram') {
-            // The cart was validated when checkout opened. Keep navigation in the click.
-            const details = validateCheckoutDetails();
-            if (!details) return;
-            const message = buildOrderMessage(details);
-            textarea.value = message;
-            preview.classList.remove('hidden');
-            navigateToTelegram(openTelegramWindow(), message);
-            return;
-        }
-        textarea.value = await generateOrderMessage();
-        preview.classList.remove('hidden');
+        // Checkout already validated the cart. Keep opening the share window in the click.
+        const message = buildOrderMessage(details);
+        document.getElementById('orderMessage').value = message;
+        document.getElementById('checkoutPreview').classList.remove('hidden');
+        const url = buildOrderShareUrl(channel, message);
+        navigateToChannel(openChannelWindow(), url);
     } catch (error) {
         alert(error.message);
     }
 }
 
-async function refreshCheckoutPreviewIfOpen() {
-    if (!selectedChannel) return;
+function refreshCheckoutPreviewIfOpen() {
     const preview = document.getElementById('checkoutPreview');
-    if (!preview || preview.classList.contains('hidden')) return;
-    try {
-        document.getElementById('orderMessage').value = await generateOrderMessage();
-    } catch (e) { /* Ignore validation race while editing */ }
+    if (!selectedChannel || !preview || preview.classList.contains('hidden')) return;
+    document.getElementById('orderMessage').value = buildOrderMessage();
 }
 
 const DEMO_SITE_URL = 'https://haydar1400.github.io/mresto-demo/';
 
-function openTelegramWindow() {
+function openChannelWindow() {
     const popup = window.open('about:blank', '_blank');
     if (popup) popup.opener = null;
     return popup;
 }
 
-function navigateToTelegram(popup, message) {
-    const url = `https://t.me/share/url?url=${encodeURIComponent(DEMO_SITE_URL)}&text=${encodeURIComponent(message)}`;
+function navigateToChannel(popup, url) {
     if (popup) popup.location.href = url;
     else window.location.assign(url);
 }
 
-async function shareTelegramOrder(orderId, lang) {
+function buildOrderShareUrl(channel, message) {
+    const text = encodeURIComponent(message);
+    if (channel === 'telegram') {
+        return `https://t.me/share/url?url=${encodeURIComponent(DEMO_SITE_URL)}&text=${text}`;
+    }
+    return `https://wa.me/?text=${text}`;
+}
+
+async function shareSavedOrder(channel, orderId, lang) {
     if (!orderId) return;
-    const popup = openTelegramWindow();
+    const popup = openChannelWindow();
     try {
         const response = await fetch(`/api/orders/draft_message?order_id=${encodeURIComponent(orderId)}&lang=${encodeURIComponent(lang)}`);
         const data = await response.json();
-        if (data.success && data.message) navigateToTelegram(popup, data.message);
+        if (data.success && data.message) navigateToChannel(popup, buildOrderShareUrl(channel, data.message));
         else popup?.close();
     } catch (error) {
         popup?.close();
@@ -2566,7 +2555,7 @@ async function shareTelegramOrder(orderId, lang) {
 
 async function copyOrderMessage() {
     const textarea = document.getElementById('orderMessage');
-    if (selectedChannel === 'telegram') textarea.value = buildOrderMessage();
+    if (selectedChannel) textarea.value = buildOrderMessage();
     try {
         await navigator.clipboard.writeText(textarea.value);
     } catch {
