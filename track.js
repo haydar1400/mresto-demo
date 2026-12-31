@@ -282,19 +282,9 @@
     
     // Share functions
     window.shareTelegram = function(orderId) {
-        if (!orderId) return;
-        
-        fetch(`/api/orders/draft_message?order_id=${encodeURIComponent(orderId)}&lang=${currentLang}`)
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    const url = `https://t.me/share/url?url=${encodeURIComponent('')}&text=${encodeURIComponent(data.message)}`;
-                    window.open(url, '_blank');
-                }
-            })
-            .catch(console.error);
+        return shareTelegramOrder(orderId, currentLang);
     };
-    
+
     window.shareWhatsApp = function(orderId) {
         if (!orderId) return;
         

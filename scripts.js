@@ -2455,21 +2455,13 @@ function renderCheckoutSummary() {
     document.getElementById('checkoutTotal').textContent = formatter.format(total / 100);
 }
 
-async function generateOrderMessage() {
+function buildOrderMessage(details = getCheckoutDetails()) {
     const t = translations[currentLang];
     const formatter = getCurrencyFormatter(currentLang);
     const now = new Date();
     const dateStr = now.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : currentLang === 'ru' ? 'ru-RU' : currentLang, { day: '2-digit', month: '2-digit', year: 'numeric' });
     const timeStr = now.toLocaleTimeString(currentLang === 'ar' ? 'ar-SA' : currentLang === 'ru' ? 'ru-RU' : currentLang, { hour: '2-digit', minute: '2-digit' });
     
-    // Re-validate entire cart via server before generating order draft
-    const validationResult = await apiCalculateCart(cart);
-    if (!validationResult.success) {
-        const errorMsg = await apiGetErrorMessage(validationResult.error, currentLang);
-        throw new Error(errorMsg);
-    }
-    
-    const details = getCheckoutDetails();
     const clientName = details.customer_name || t['checkout.defaultClient'] || 'Client web';
     const modeLabel = details.fulfillment === 'delivery' ? (t['checkout.delivery'] || 'Livraison') : (t['checkout.pickup'] || 'À emporter');
     let msg = `${t['checkout.draft']}\n`;
@@ -2487,8 +2479,8 @@ async function generateOrderMessage() {
     
     cart.forEach((item, idx) => {
         msg += `${idx + 1}. ${item.item_name} (${t[`cart.format.${item.format}`] || item.format})\n`;
-        const details = buildItemDetails(item).split(' · ').filter(d => !d.startsWith(t[`cart.format.${item.format}`] || item.format));
-        details.forEach(d => {
+        const itemDetails = buildItemDetails(item).split(' · ').slice(item.format ? 1 : 0).filter(Boolean);
+        itemDetails.forEach(d => {
             msg += `   - ${d}\n`;
         });
         msg += `   ${item.portions || 1} × ${formatter.format(item.line_total_cents / 100 / (item.portions || 1))} = ${formatter.format(item.line_total_cents / 100)}\n\n`;
@@ -2501,18 +2493,37 @@ async function generateOrderMessage() {
     return msg;
 }
 
+async function generateOrderMessage() {
+    const validationResult = await apiCalculateCart(cart);
+    if (!validationResult.success) {
+        const errorMsg = await apiGetErrorMessage(validationResult.error, currentLang);
+        throw new Error(errorMsg);
+    }
+    return buildOrderMessage();
+}
+
 async function selectChannel(channel) {
     selectedChannel = channel;
-    document.querySelectorAll('.channel-btn').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('.channel-btn').forEach(button => button.classList.remove('selected'));
     document.querySelector(`.channel-btn[data-channel="${channel}"]`).classList.add('selected');
-    
+
     const preview = document.getElementById('checkoutPreview');
+    const textarea = document.getElementById('orderMessage');
     try {
-        const message = await generateOrderMessage();
-        document.getElementById('orderMessage').value = message;
+        if (channel === 'telegram') {
+            // The cart was validated when checkout opened. Keep navigation in the click.
+            const details = validateCheckoutDetails();
+            if (!details) return;
+            const message = buildOrderMessage(details);
+            textarea.value = message;
+            preview.classList.remove('hidden');
+            navigateToTelegram(openTelegramWindow(), message);
+            return;
+        }
+        textarea.value = await generateOrderMessage();
         preview.classList.remove('hidden');
-    } catch (e) {
-        alert(e.message);
+    } catch (error) {
+        alert(error.message);
     }
 }
 
@@ -2525,42 +2536,47 @@ async function refreshCheckoutPreviewIfOpen() {
     } catch (e) { /* Ignore validation race while editing */ }
 }
 
-function copyOrderMessage() {
-    const textarea = document.getElementById('orderMessage');
-    textarea.select();
-    document.execCommand('copy');
-    
-    const btn = document.getElementById('copyOrder');
-    const originalText = btn.textContent;
-    btn.textContent = translations[currentLang]['checkout.copied'] || 'Copié !';
-    setTimeout(() => btn.textContent = originalText, 2000);
+const DEMO_SITE_URL = 'https://haydar1400.github.io/mresto-demo/';
+
+function openTelegramWindow() {
+    const popup = window.open('about:blank', '_blank');
+    if (popup) popup.opener = null;
+    return popup;
 }
 
-async function openChannel() {
-    if (!selectedChannel) return;
-    
+function navigateToTelegram(popup, message) {
+    const url = `https://t.me/share/url?url=${encodeURIComponent(DEMO_SITE_URL)}&text=${encodeURIComponent(message)}`;
+    if (popup) popup.location.href = url;
+    else window.location.assign(url);
+}
+
+async function shareTelegramOrder(orderId, lang) {
+    if (!orderId) return;
+    const popup = openTelegramWindow();
     try {
-        const message = await generateOrderMessage();
-        const encoded = encodeURIComponent(message);
-        let url = '';
-        
-        if (selectedChannel === 'telegram') {
-            // Using t.me/share/url for sharing text
-            url = `https://t.me/share/url?url=&text=${encoded}`;
-        } else if (selectedChannel === 'whatsapp') {
-            url = `https://wa.me/?text=${encoded}`;
-        }
-        
-        const btn = document.getElementById('openChannel');
-        const originalText = btn.textContent;
-        btn.textContent = translations[currentLang]['checkout.opening'] || 'Ouverture...';
-        
-        window.open(url, '_blank');
-        
-        setTimeout(() => btn.textContent = originalText, 2000);
-    } catch (e) {
-        alert(e.message);
+        const response = await fetch(`/api/orders/draft_message?order_id=${encodeURIComponent(orderId)}&lang=${encodeURIComponent(lang)}`);
+        const data = await response.json();
+        if (data.success && data.message) navigateToTelegram(popup, data.message);
+        else popup?.close();
+    } catch (error) {
+        popup?.close();
+        console.error(error);
     }
+}
+
+async function copyOrderMessage() {
+    const textarea = document.getElementById('orderMessage');
+    if (selectedChannel === 'telegram') textarea.value = buildOrderMessage();
+    try {
+        await navigator.clipboard.writeText(textarea.value);
+    } catch {
+        textarea.select();
+        if (!document.execCommand('copy')) return;
+    }
+
+    const btn = document.getElementById('copyOrder');
+    btn.textContent = translations[currentLang]['checkout.copied'] || 'Copié !';
+    setTimeout(() => btn.textContent = translations[currentLang]['checkout.copy'], 2000);
 }
 
 // ===== EVENT LISTENERS SETUP =====

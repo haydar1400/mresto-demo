@@ -376,16 +376,9 @@
     
     // Expose for share buttons
     window.shareTelegram = function(orderId) {
-        fetch(`/api/orders/draft_message?order_id=${encodeURIComponent(orderId)}&lang=${currentLang}`)
-            .then(r => r.json())
-            .then(data => {
-                if (data.success) {
-                    const url = `https://t.me/share/url?url=${encodeURIComponent('')}&text=${encodeURIComponent(data.message)}`;
-                    window.open(url, '_blank');
-                }
-            });
+        return shareTelegramOrder(orderId, currentLang);
     };
-    
+
     window.shareWhatsApp = function(orderId) {
         fetch(`/api/orders/draft_message?order_id=${encodeURIComponent(orderId)}&lang=${currentLang}`)
             .then(r => r.json())
