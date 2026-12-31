@@ -2462,20 +2462,22 @@ function buildOrderMessage(details = getCheckoutDetails()) {
     const dateStr = now.toLocaleDateString(currentLang === 'ar' ? 'ar-SA' : currentLang === 'ru' ? 'ru-RU' : currentLang, { day: '2-digit', month: '2-digit', year: 'numeric' });
     const timeStr = now.toLocaleTimeString(currentLang === 'ar' ? 'ar-SA' : currentLang === 'ru' ? 'ru-RU' : currentLang, { hour: '2-digit', minute: '2-digit' });
     
+    // WhatsApp's sharing page replaces these decorative emoji during handoff.
+    const marker = icon => selectedChannel === 'telegram' ? icon + ' ' : '';
     const clientName = details.customer_name || t['checkout.defaultClient'] || 'Client web';
     const modeLabel = details.fulfillment === 'delivery' ? (t['checkout.delivery'] || 'Livraison') : (t['checkout.pickup'] || 'À emporter');
     let msg = `${t['checkout.draft']}\n`;
     msg += `===========================\n`;
-    msg += `🕐 ${t['checkout.date'] || 'Date'}: ${dateStr} ${timeStr}\n`;
-    msg += `👤 ${t['checkout.client'] || 'Client'}: ${clientName}\n`;
-    msg += `📍 ${t['checkout.fulfillmentLabel'] || 'Mode'}: ${modeLabel}\n`;
+    msg += `${marker('🕐')}${t['checkout.date'] || 'Date'}: ${dateStr} ${timeStr}\n`;
+    msg += `${marker('👤')}${t['checkout.client'] || 'Client'}: ${clientName}\n`;
+    msg += `${marker('📍')}${t['checkout.fulfillmentLabel'] || 'Mode'}: ${modeLabel}\n`;
     if (details.fulfillment === 'delivery' && details.delivery_address) {
-        msg += `🏠 ${t['checkout.addressShort'] || 'Adresse'}: ${details.delivery_address}\n`;
+        msg += `${marker('🏠')}${t['checkout.addressShort'] || 'Adresse'}: ${details.delivery_address}\n`;
     }
     if (details.special_instructions) {
-        msg += `📝 ${t['checkout.commentShort'] || 'Commentaire'}: ${details.special_instructions}\n`;
+        msg += `${marker('📝')}${t['checkout.commentShort'] || 'Commentaire'}: ${details.special_instructions}\n`;
     }
-    msg += `\n📋 ${t['checkout.items'] || 'Articles'}:\n`;
+    msg += `\n${marker('📋')}${t['checkout.items'] || 'Articles'}:\n`;
     
     cart.forEach((item, idx) => {
         msg += `${idx + 1}. ${item.item_name} (${t[`cart.format.${item.format}`] || item.format})\n`;
@@ -2487,7 +2489,7 @@ function buildOrderMessage(details = getCheckoutDetails()) {
     });
     
     const grandTotal = cart.reduce((sum, item) => sum + item.line_total_cents, 0);
-    msg += `💰 ${t['checkout.totalLabel'] || 'Total'}: ${formatter.format(grandTotal / 100)}\n\n`;
+    msg += `${marker('💰')}${t['checkout.totalLabel'] || 'Total'}: ${formatter.format(grandTotal / 100)}\n\n`;
     msg += `${t['checkout.channelLabel']}: ${selectedChannel === 'telegram' ? t['checkout.telegramLabel'] : t['checkout.whatsappLabel']}`;
     
     return msg;
