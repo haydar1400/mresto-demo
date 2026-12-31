@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="M'RESTO - Suivi de commande">
+    <title data-i18n="track.title">M'RESTO - Suivi de commande</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Cormorant+SC:wght@400;600;700&family=Cairo:wght@400;600;700&family=Amiri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="track.css?v=1.2.1">
+<link rel="stylesheet" href="final.css?v=1.2.1">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav" role="navigation" aria-label="Navigation principale">
+            <div class="nav-left">
+                <div class="logo-container">
+                    <div class="logo-flipper" id="logoFlipper">
+                        <div class="logo-front">
+                            <img src="assets/asset-10.webp" alt="M'RESTO Logo" class="logo-img">
+                        </div>
+                        <div class="logo-back">
+                            <span class="logo-merci">Merci</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="language-switcher">
+                    <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                    <button class="lang-btn" data-lang="es" aria-label="Español">ES</button>
+                    <button class="lang-btn" data-lang="ar" aria-label="العربية">&#1593;&#1585;&#1576;&#1610;</button>
+                    <button class="lang-btn" data-lang="ru" aria-label="Русский">RU</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="track-main">
+        <div class="container">
+            <div class="track-container">
+                <div class="track-header">
+                    <h1 data-i18n="track.title">Suivi de votre commande</h1>
+                    <p class="order-ref" data-i18n="track.order_ref">Commande n° <span id="orderNumber">-</span></p>
+                </div>
+                
+                <!-- Status Timeline -->
+                <section class="status-timeline" aria-labelledby="timelineTitle">
+                    <h2 id="timelineTitle" class="visually-hidden" data-i18n="track.timeline">État de la commande</h2>
+                    <div class="timeline" id="statusTimeline">
+                        <!-- Steps will be injected by JS -->
+                    </div>
+                </section>
+                
+                <!-- Queue Info -->
+                <section class="queue-info" aria-labelledby="queueTitle">
+                    <h2 id="queueTitle" data-i18n="track.queue">Votre place dans la file</h2>
+                    <div class="queue-display">
+                        <div class="queue-number" id="queueNumber">-</div>
+                        <p data-i18n="track.orders_ahead"><span id="ordersAhead">0</span> commande(s) devant vous</p>
+                        <div class="estimated-time">
+                            <span data-i18n="track.estimated_time">Temps estimé :</span>
+                            <span id="estimatedTime">-</span>
+                        </div>
+                    </div>
+                    <p class="queue-notice" data-i18n="track.queue_notice">Ce temps est approximatif et peut varier selon l'affluence.</p>
+                </section>
+                
+                <!-- Order Details -->
+                <section class="order-details" aria-labelledby="detailsTitle">
+                    <h2 id="detailsTitle" data-i18n="track.details">Détails de la commande</h2>
+                    <div id="orderItems" class="order-items"></div>
+                    <div class="order-total">
+                        <span data-i18n="track.total">Total</span>
+                        <span id="orderTotal" class="total-amount">0,00 €</span>
+                    </div>
+                </section>
+                
+                <!-- Share Buttons -->
+                <section class="share-actions" aria-labelledby="shareTitle">
+                    <h2 id="shareTitle" class="visually-hidden" data-i18n="track.share">Partager</h2>
+                    <div class="share-buttons">
+                        <button type="button" class="btn btn-outline share-btn" id="shareTelegram" data-i18n="track.share.telegram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Telegram</span>
+                        </button>
+                        <button type="button" class="btn btn-outline share-btn" id="shareWhatsApp" data-i18n="track.share.whatsapp">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17 24L10 20v-8a2 2 0 012-2h6a2 2 0 012 2v8l-7 4zm-2-6v-8H7v8h8z"/></svg>
+                            <span>WhatsApp</span>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Back Home -->
+                <div class="back-home">
+                    <a href="index.html" class="btn btn-secondary" data-i18n="track.back_home">Retour à l'accueil</a>
+                </div>
+            </div>
+        </div>
+    <div class="container"><a id="resumePayment" class="btn btn-primary" hidden></a></div>
+</main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo-footer">
+                    <img src="assets/asset-10.webp" alt="M'RESTO Logo" class="logo-img footer-logo-img">
+                </div>
+                <p class="footer-text" data-i18n="footer.copyright">© 2026 M'RESTO. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="demo-api.js?v=1.2.0"></script>
+    <script src="scripts.js?v=1.2.0"></script>
+    <script src="final-utils.js?v=1.2.0"></script>
+    <script src="track.js?v=1.2.0"></script>
+</body>
+</html>

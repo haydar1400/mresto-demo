@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="M'RESTO - Panneau cuisine">
+    <title data-i18n="kitchen.title">M'RESTO - Panneau cuisine</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Cormorant+SC:wght@400;600;700&family=Cairo:wght@400;600;700&family=Amiri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="kitchen.css?v=1.2.1">
+<link rel="stylesheet" href="final.css?v=1.2.1">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header kitchen-header">
+        <nav class="nav" role="navigation" aria-label="Navigation principale">
+            <div class="nav-left">
+                <div class="logo-container">
+                    <div class="logo-flipper" id="logoFlipper">
+                        <div class="logo-front">
+                            <img src="assets/asset-10.webp" alt="M'RESTO Logo" class="logo-img">
+                        </div>
+                        <div class="logo-back">
+                            <span class="logo-merci">Merci</span>
+                        </div>
+                    </div>
+                </div>
+                <span class="kitchen-badge" data-i18n="kitchen.badge">PANNEAU CUISINE</span>
+            </div>
+            <div class="nav-right">
+                <div class="language-switcher">
+                    <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                    <button class="lang-btn" data-lang="es" aria-label="Español">ES</button>
+                    <button class="lang-btn" data-lang="ar" aria-label="العربية">&#1593;&#1585;&#1576;&#1610;</button>
+                    <button class="lang-btn" data-lang="ru" aria-label="Русский">RU</button>
+                </div>
+                <div class="kitchen-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="activeOrdersCount">0</span>
+                        <span class="stat-label" data-i18n="kitchen.active_orders">En cours</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="waitingOrdersCount">0</span>
+                        <span class="stat-label" data-i18n="kitchen.waiting_orders">En attente</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="readyOrdersCount">0</span>
+                        <span class="stat-label" data-i18n="kitchen.ready_orders">Prêtes</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="kitchen-main">
+        <div class="container-fluid">
+            <div class="kitchen-header-bar">
+                <h1 data-i18n="kitchen.title">Tableau de bord cuisine</h1>
+                <div class="header-actions">
+                    <button type="button" class="btn btn-secondary" id="refreshBtn" data-i18n="kitchen.refresh">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 4v6h-6"></path>
+                            <path d="M1 20v-6h6"></path>
+                            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"></path>
+                        </svg>
+                        <span data-i18n="kitchen.refresh">Actualiser</span>
+                    </button>
+                    <label class="auto-refresh-toggle">
+                        <input type="checkbox" id="autoRefresh" checked>
+                        <span data-i18n="kitchen.auto_refresh">Auto</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Order Columns -->
+            <p class="demo-strip">Démo pédagogique — code 2026 : verrou de démonstration uniquement, non sécurisé pour la production.</p>
+            <section id="staffGate" class="staff-panel" hidden></section><section id="pendingCounter" class="staff-panel" hidden></section>
+<div class="kitchen-columns" id="kitchenColumns">
+                <!-- Column: En attente de préparation -->
+                <section class="kitchen-column" data-status="awaiting_preparation">
+                    <header class="column-header">
+                        <h2 data-i18n="kitchen.status.awaiting_preparation">En attente de préparation</h2>
+                        <span class="column-count" id="countAwaitingPrep">0</span>
+                    </header>
+                    <div class="order-list" id="listAwaitingPrep"></div>
+                </section>
+                
+                <!-- Column: En préparation -->
+                <section class="kitchen-column" data-status="in_preparation">
+                    <header class="column-header">
+                        <h2 data-i18n="kitchen.status.in_preparation">En préparation</h2>
+                        <span class="column-count" id="countInPrep">0</span>
+                    </header>
+                    <div class="order-list" id="listInPrep"></div>
+                </section>
+                
+                <!-- Column: Prêtes -->
+                <section class="kitchen-column" data-status="ready">
+                    <header class="column-header">
+                        <h2 data-i18n="kitchen.status.ready">Prêtes</h2>
+                        <span class="column-count" id="countReady">0</span>
+                    </header>
+                    <div class="order-list" id="listReady"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Order Detail Modal -->
+    <div id="orderDetailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-container modal-large">
+            <header class="modal-header">
+                <h2 id="modalTitle">Commande #<span id="modalOrderNumber">-</span></h2>
+                <button class="modal-close" aria-label="Fermer">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="order-detail">
+                    <div class="detail-header">
+                        <div class="detail-meta">
+                            <span class="detail-status" id="modalStatus"></span>
+                            <span class="detail-time" id="modalTime"></span>
+                        </div>
+                        <div class="detail-payment" id="modalPayment"></div>
+                    </div>
+                    
+                    <div class="detail-customer">
+                        <h3 data-i18n="kitchen.detail.customer">Client</h3>
+                        <p id="modalCustomer">-</p>
+                        <p id="modalPhone" class="phone"></p>
+                        <p id="modalChannel" class="channel"></p>
+                    </div>
+                    
+                    <div class="detail-instructions" id="modalInstructionsWrapper" style="display: none;">
+                        <h3 data-i18n="kitchen.detail.instructions">Instructions spéciales</h3>
+                        <p id="modalInstructions"></p>
+                    </div>
+                    
+                    <div class="detail-items">
+                        <h3 data-i18n="kitchen.detail.items">Composition</h3>
+                        <ul id="modalItems"></ul>
+                    </div>
+                    
+                    <div class="detail-total">
+                        <span data-i18n="kitchen.detail.total">Total</span>
+                        <span id="modalTotal" class="total-amount">0,00 €</span>
+                    </div>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <div class="footer-left">
+                    <label class="wait-time-adjust">
+                        <span data-i18n="kitchen.adjust_time">Ajuster le temps :</span>
+                        <input type="number" id="adjustWaitTime" min="0" max="120" value="0">
+                        <span>min</span>
+                    </label>
+                </div>
+                <div class="footer-right" id="modalActions">
+                    <!-- Action buttons injected based on status -->
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo-footer">
+                    <img src="assets/asset-10.webp" alt="M'RESTO Logo" class="logo-img footer-logo-img">
+                </div>
+                <p class="footer-text" data-i18n="footer.copyright">© 2026 M'RESTO. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="demo-api.js?v=1.2.0"></script>
+    <script src="scripts.js?v=1.2.0"></script>
+    <script src="final-utils.js?v=1.2.0"></script>
+    <script src="kitchen.js?v=1.2.1"></script>
+</body>
+</html>

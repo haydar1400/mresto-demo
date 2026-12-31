@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="M'RESTO - Paiement">
+    <title data-i18n="payment.title">M'RESTO - Paiement</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Cormorant+SC:wght@400;600;700&family=Cairo:wght@400;600;700&family=Amiri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="payment.css">
+<link rel="stylesheet" href="final.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav" role="navigation" aria-label="Navigation principale">
+            <div class="nav-left">
+                <div class="logo-container">
+                    <div class="logo-flipper" id="logoFlipper">
+                        <div class="logo-front">
+                            <img src="assets/asset-10.webp" alt="M'RESTO Logo" class="logo-img">
+                        </div>
+                        <div class="logo-back">
+                            <span class="logo-merci">Merci</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="language-switcher">
+                    <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                    <button class="lang-btn" data-lang="es" aria-label="Español">ES</button>
+                    <button class="lang-btn" data-lang="ar" aria-label="العربية">&#1593;&#1585;&#1576;&#1610;</button>
+                    <button class="lang-btn" data-lang="ru" aria-label="Русский">RU</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="payment-main">
+        <div class="container">
+            <div class="payment-container">
+                <div class="payment-header">
+                    <h1 data-i18n="payment.title">Paiement de votre commande</h1>
+                    <p class="order-ref" data-i18n="payment.order_ref">Commande n° <span id="orderNumber">-</span></p>
+                </div>
+                
+                <!-- Order Summary -->
+                <section class="order-summary" aria-labelledby="summaryTitle">
+                    <h2 id="summaryTitle" data-i18n="payment.summary">Récapitulatif</h2>
+                    <div id="orderItems" class="order-items"></div>
+                    <div class="order-total">
+                        <span data-i18n="payment.total">Total</span>
+                        <span id="orderTotal" class="total-amount">0,00 €</span>
+                    </div>
+                </section>
+                
+                <!-- Payment Methods -->
+                <section class="payment-methods" aria-labelledby="methodsTitle">
+                    <h2 id="methodsTitle" data-i18n="payment.choose_method">Choisir le mode de paiement</h2>
+                    
+                    <div class="method-card" data-method="on_site">
+                        <input type="radio" name="paymentMethod" id="methodOnSite" value="on_site" checked>
+                        <label for="methodOnSite" class="method-label">
+                            <div class="method-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                                </svg>
+                            </div>
+                            <div class="method-info">
+                                <h3 data-i18n="payment.on_site.title">Paiement sur place</h3>
+                                <p data-i18n="payment.on_site.desc">Payez par carte ou espèces au comptoir lors du retrait</p>
+                            </div>
+                            <div class="method-badge demo-badge" data-i18n="payment.demo_mode">MODE DÉMO</div>
+                        </label>
+                    </div>
+                    
+                    <div class="method-card" data-method="online">
+                        <input type="radio" name="paymentMethod" id="methodOnline" value="online">
+                        <label for="methodOnline" class="method-label">
+                            <div class="method-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                                    <line x1="1" y1="10" x2="23" y2="10"></line>
+                                    <path d="M12 4v16M8 8h8M8 16h8"></path>
+                                </svg>
+                            </div>
+                            <div class="method-info">
+                                <h3 data-i18n="payment.online.title">Paiement en ligne / mobile</h3>
+                                <p data-i18n="payment.online.desc">Carte bancaire, Apple Pay, Google Pay (démo)</p>
+                            </div>
+                            <div class="method-badge future-badge" data-i18n="payment.future">Bientôt disponible</div>
+                        </label>
+                    </div>
+                    
+                    <div class="demo-notice" data-i18n="payment.demo_notice">
+                        ⚠ Ceci est un mode de démonstration. Aucune transaction réelle ne sera effectuée.
+                    </div>
+                </section>
+                
+                <!-- Demo Payment Simulation (Online only) -->
+                <div id="onlineDemoPanel" class="demo-panel hidden">
+                    <h3 data-i18n="payment.demo_title">Simulation de paiement en ligne (Démo)</h3>
+                    <p data-i18n="payment.demo_desc">Choisissez le résultat de la simulation :</p>
+                    <div class="demo-buttons">
+                        <button type="button" class="btn btn-success demo-btn" data-result="success" data-i18n="payment.demo.success">✓ Paiement réussi</button>
+                        <button type="button" class="btn btn-error demo-btn" data-result="declined" data-i18n="payment.demo.declined">✗ Paiement refusé</button>
+                        <button type="button" class="btn btn-warning demo-btn" data-result="cancelled" data-i18n="payment.demo.cancelled">⊘ Annuler le paiement</button>
+                    </div>
+                </div>
+                
+                <!-- On-site Payment Notice -->
+                <div id="onSiteNotice" class="notice notice-info">
+                    <h3 data-i18n="payment.on_site.notice_title">Paiement sur place</h3>
+                    <p data-i18n="payment.on_site.notice_desc">Votre commande sera transmise à l'équipe. Le paiement sera confirmé par le personnel au comptoir.</p>
+                    <button type="button" class="btn btn-primary" id="confirmOnSite" data-i18n="payment.on_site.confirm">Confirmer et envoyer en cuisine</button>
+                </div>
+                
+                <!-- Processing State -->
+                <div id="processingState" class="processing-state hidden">
+                    <div class="spinner"></div>
+                    <p data-i18n="payment.processing">Traitement en cours...</p>
+                </div>
+                
+                <!-- Result State -->
+                <div id="resultState" class="result-state hidden"></div>
+                
+                <!-- Action Buttons -->
+                <div id="actionButtons" class="action-buttons">
+                    <button type="button" class="btn btn-secondary" id="backToCart" data-i18n="payment.back">Retour au panier</button>
+                    <button type="button" class="btn btn-primary" id="payButton" data-i18n="payment.confirm">Confirmer le paiement</button>
+                </div>
+            </div>
+        </div>
+    <p class="demo-strip" data-i18n="demo.notice">Démo — aucun débit réel</p></main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo-footer">
+                    <img src="assets/asset-10.webp" alt="M'RESTO Logo" class="logo-img footer-logo-img">
+                </div>
+                <p class="footer-text" data-i18n="footer.copyright">© 2026 M'RESTO. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="demo-api.js?v=1.2.0"></script>
+    <script src="scripts.js?v=1.2.0"></script>
+    <script src="final-utils.js?v=1.2.0"></script>
+    <script src="payment.js?v=1.2.0"></script>
+</body>
+</html>

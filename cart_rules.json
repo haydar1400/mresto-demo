@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "version": "3.0.0",
+    "task_id": "T003A-Final",
+    "project": "M'RESTO",
+    "status": "fully_approved_engine_rules",
+    "currency": "EUR",
+    "price_unit": "cents",
+    "default_language": "fr",
+    "supported_languages": [
+      { "code": "fr", "name": "Français", "dir": "ltr" },
+      { "code": "en", "name": "English", "dir": "ltr" },
+      { "code": "ru", "name": "Русский", "dir": "ltr" },
+      { "code": "ar", "name": "العربية", "dir": "rtl" },
+      { "code": "es", "name": "Español", "dir": "ltr" }
+    ]
+  },
+  "i18n_catalog": {
+    "error_codes": {
+      "INVALID_PORTIONS": {
+        "fr": "Le nombre de portions doit être un entier supérieur ou égal à 1.",
+        "en": "Number of portions must be an integer greater than or equal to 1.",
+        "ru": "Количество порций должно быть целым числом не меньше 1.",
+        "ar": "يجب أن يكون عدد الحصص رقماً صحيحاً أكبر من أو يساوي 1.",
+        "es": "La cantidad de porciones debe ser un número entero mayor o igual a 1."
+      },
+      "UNKNOWN_ITEM": {
+        "fr": "Identifiant d'article inconnu dans le catalogue.",
+        "en": "Unknown item identifier in catalog.",
+        "ru": "Неизвестный идентификатор товара в каталоге.",
+        "ar": "معرف عنصر غير معروف في قائمة الطعام.",
+        "es": "Identificador de artículo desconocido en el catálogo."
+      },
+      "INVALID_STUDENT_MAIN": {
+        "fr": "Plat principal non éligible pour le menu étudiant.",
+        "en": "Main dish not eligible for student menu.",
+        "ru": "Основное блюдо не входит в список разрешённых для студенческого меню.",
+        "ar": "الطبق الرئيسي غير مؤهل لقائمة الطلاب.",
+        "es": "Plato principal no elegible para el menú de estudiante."
+      },
+      "INVALID_DRINK_ID": {
+        "fr": "Identifiant de boisson inconnu ou non valide.",
+        "en": "Unknown or invalid drink identifier.",
+        "ru": "Неизвестный или недопустимый идентификатор напитка.",
+        "ar": "معرف مشروب غير معروف أو غير صالح.",
+        "es": "Identificador de bebida desconocido o no válido."
+      },
+      "INVALID_FORMAT": {
+        "fr": "Format de commande non valide pour cet article.",
+        "en": "Invalid order format for this item.",
+        "ru": "Недопустимый формат заказа для этого блюда.",
+        "ar": "صيغة طلب غير صالحة لهذا الصنف.",
+        "es": "Formato de pedido no válido para este artículo."
+      },
+      "MISSING_DRINK_IN_MENU": {
+        "fr": "Le choix d'une boisson est obligatoire pour la formule Menu.",
+        "en": "A drink choice is required for the Menu format.",
+        "ru": "Выбор напитка обязателен для формата Menu.",
+        "ar": "اختيار المشروب إلزامي لصيغة الوجبة الكاملة.",
+        "es": "La elección de una bebida es obligatoria para la opción Menú."
+      },
+      "INVALID_SAUCE_ID": {
+        "fr": "Identifiant de sauce inconnu.",
+        "en": "Unknown sauce identifier.",
+        "ru": "Неизвестный идентификатор соуса.",
+        "ar": "معرف صلصة غير معروف.",
+        "es": "Identificador de salsa desconocido."
+      },
+      "INVALID_SUPPLEMENT_ID": {
+        "fr": "Identifiant de supplément inconnu.",
+        "en": "Unknown supplement identifier.",
+        "ru": "Неизвестный идентификатор добавки.",
+        "ar": "معرف إضافة غير معروف.",
+        "es": "Identificador de suplemento desconocido."
+      },
+      "SAUCES_NOT_ALLOWED": {
+        "fr": "Les sauces ne sont pas autorisées pour cet article (desserts, boissons ou soupes/riz solo).",
+        "en": "Sauces are not allowed for this item.",
+        "ru": "Соусы не разрешены для этого товара.",
+        "ar": "الصلصات غير مسموح بها لهذا الصنف.",
+        "es": "Las salsas no están permitidas para este artículo."
+      },
+      "INVALID_BREAD_SELECTION": {
+        "fr": "Type de pain non autorisé pour cette position du catalogue.",
+        "en": "Bread type not allowed for this catalog item.",
+        "ru": "Выбранный тип хлеба недопустим для этой позиции каталога.",
+        "ar": "نوع الخبز غير مسموح به لهذا الصنف.",
+        "es": "Tipo de pan no permitido para este artículo del catálogo."
+      },
+      "MISSING_MANDATORY_VARIANT": {
+        "fr": "Choix obligatoire manquant pour ce plat (variante, viande ou saveur).",
+        "en": "Missing mandatory choice for this dish (variant, meat or flavor).",
+        "ru": "Отсутствует обязательный выбор для этого блюда.",
+        "ar": "اختيار إلزامي مفقود لهذا الطبق.",
+        "es": "Falta una opción obligatoria para este plato."
+      },
+      "INVALID_VARIANT_OPTION": {
+        "fr": "Option de variante non valide.",
+        "en": "Invalid variant option.",
+        "ru": "Недопустимая опция варианта.",
+        "ar": "خيار غير صالح.",
+        "es": "Opción de variante no válida."
+      },
+      "INVALID_MEAT_COUNT": {
+        "fr": "Choisissez au moins le nombre de viandes inclus dans cette taille, sans doublons.",
+        "en": "Choose at least the number of distinct meats included in this size.",
+        "ru": "Выберите минимум видов мяса, включённых в выбранный размер, без повторов.",
+        "ar": "اختر على الأقل عدد أنواع اللحوم المشمولة في هذا الحجم، دون تكرار.",
+        "es": "Elige como mínimo el número de tipos de carne incluidos en este tamaño, sin repetir."
+      },
+      "INVALID_MEAT_ID": {
+        "fr": "Identifiant de viande inconnu ou non disponible.",
+        "en": "Unknown or unavailable meat identifier.",
+        "ru": "Неизвестный или недопустимый идентификатор мяса.",
+        "ar": "معرف لحم غير معروف أو غير متاح.",
+        "es": "Identificador de carne desconocido o no disponible."
+      },
+      "INCOMPATIBLE_SUPPLEMENT": {
+        "fr": "Supplément non compatible avec ce plat.",
+        "en": "Supplement is not compatible with this dish.",
+        "ru": "Добавка несовместима с данным блюдом.",
+        "ar": "الإضافة غير متوافقة مع هذا الطبق.",
+        "es": "Suplemento no compatible con este plato."
+      },
+      "INVALID_JSON": {
+        "fr": "Format JSON invalide dans la requête.",
+        "en": "Invalid JSON format in request.",
+        "ru": "Неверный формат JSON в запросе.",
+        "ar": "تنسيق JSON غير صالح في الطلب.",
+        "es": "Formato JSON no válido en la solicitud."
+      },
+      "EMPTY_CART": {
+        "fr": "Le panier est vide.",
+        "en": "Cart is empty.",
+        "ru": "Корзина пуста.",
+        "ar": "السلة فارغة.",
+        "es": "El carrito está vacío."
+      },
+      "INVALID_CART": {
+        "fr": "Données du panier invalides.",
+        "en": "Invalid cart data.",
+        "ru": "Неверные данные корзины.",
+        "ar": "بيانات السلة غير صالحة.",
+        "es": "Datos del carrito no válidos."
+      },
+      "INVALID_ITEM": {
+        "fr": "Article invalide dans le panier.",
+        "en": "Invalid item in cart.",
+        "ru": "Неверный товар в корзине.",
+        "ar": "عنصر غير صالح في السلة.",
+        "es": "Artículo no válido en el carrito."
+      }
+    }
+  },
+  "rules": {
+    "order_formats": {
+      "solo": { "code": "solo", "price_field": "price_solo" },
+      "menu": { "code": "menu", "price_field": "price_menu", "requires_drink": true }
+    },
+    "bread_configuration": {
+      "kebab_classique": { "allowed": ["pain_rond", "baguette"], "default": "pain_rond", "strictly_forbidden": ["galette_durum"] },
+      "kebab_durum": { "allowed": ["galette_durum"], "default": "galette_durum" },
+      "kebab_royal": { "allowed": ["pain_rond", "baguette"], "default": "pain_rond" },
+      "maxi_kebab": { "allowed": ["pain_rond", "baguette"], "default": "pain_rond" },
+      "kebab_mini": { "allowed": ["galette_mini"], "default": "galette_mini" },
+      "sandwich_americain": { "allowed": ["baguette"], "default": "baguette" },
+      "sandwich_poulet": { "allowed": ["baguette", "pain_rond"], "default": "baguette" },
+      "sandwich_kofte": { "allowed": ["baguette", "pain_rond"], "default": "baguette" },
+      "sandwich_merguez": { "allowed": ["baguette", "pain_rond"], "default": "baguette" },
+      "sandwich_cordon_bleu": { "allowed": ["baguette", "pain_rond"], "default": "baguette" },
+      "hamburger": { "allowed": ["bun_burger"], "default": "bun_burger" },
+      "cheeseburger": { "allowed": ["bun_burger"], "default": "bun_burger" },
+      "double_cheeseburger": { "allowed": ["bun_burger"], "default": "bun_burger" },
+      "burger_new_york": { "allowed": ["bun_burger"], "default": "bun_burger" },
+      "burger_montagnard": { "allowed": ["bun_burger"], "default": "bun_burger" },
+      "burger_signature": { "allowed": ["bun_burger"], "default": "bun_burger" },
+      "veggie_burger": { "allowed": ["bun_burger"], "default": "bun_burger" }
+    },
+    "mandatory_dish_options": {
+      "sandwich_cordon_bleu": { "field": "variant", "options": ["cordon_bleu", "tenders"], "required": true },
+      "assiette_kofte": { "field": "variant", "options": ["kofte", "adana"], "required": true },
+      "assiette_mixte": { "field": "third_meat", "options": ["kofte", "merguez"], "required": true },
+      "tiramisu": { "field": "tiramisu_flavor", "options": ["classic", "pistachio", "speculoos"], "required": true }
+    },
+    "tacos_meat_selection": {
+      "allowed_meat_ids": ["kebab", "poulet", "kofte", "merguez", "tenders", "cordon_bleu"],
+      "items": {
+        "tacos_m": { "required_meats_count": 1 },
+        "tacos_l": { "required_meats_count": 2 },
+        "tacos_xl": { "required_meats_count": 3 }
+      },
+      "additional_meats": { "allowed": true, "price_supplement_id": "extra_meat", "distinct_types_only": true }
+    },
+    "sauce_rules": {
+      "free_sauces_count": 2,
+      "extra_sauce_price_cents": 50,
+      "strictly_forbidden_sauce_items": [
+        "baklava", "tiramisu", "water", "ayran", "tarkhoun",
+        "limo_poire", "limo_grenade", "limo_raisin", "limo_feijoa", "canette"
+      ]
+    },
+    "supplements": [
+      {
+        "id": "cheese",
+        "price_cents": 100,
+        "ineligible_items": [
+          "baklava", "tiramisu", "water", "ayran", "tarkhoun",
+          "limo_poire", "limo_grenade", "limo_raisin", "limo_feijoa", "canette",
+          "dovga_solo", "dovga_pain"
+        ]
+      },
+      {
+        "id": "extra_meat",
+        "price_cents": 250,
+        "ineligible_items": [
+          "veggie_burger", "brochette_legumes", "dovga_solo", "dovga_pain", "riz_solo",
+          "baklava", "tiramisu", "water", "ayran", "tarkhoun",
+          "limo_poire", "limo_grenade", "limo_raisin", "limo_feijoa", "canette"
+        ]
+      },
+      {
+        "id": "fried_onions",
+        "price_cents": 50,
+        "ineligible_items": [
+          "baklava", "tiramisu", "water", "ayran", "tarkhoun",
+          "limo_poire", "limo_grenade", "limo_raisin", "limo_feijoa", "canette"
+        ]
+      },
+      {
+        "id": "egg",
+        "price_cents": 100,
+        "ineligible_items": [
+          "baklava", "tiramisu", "water", "ayran", "tarkhoun",
+          "limo_poire", "limo_grenade", "limo_raisin", "limo_feijoa", "canette"
+        ]
+      },
+      {
+        "id": "jalapenos",
+        "price_cents": 50,
+        "ineligible_items": [
+          "baklava", "tiramisu", "water", "ayran", "tarkhoun",
+          "limo_poire", "limo_grenade", "limo_raisin", "limo_feijoa", "canette"
+        ]
+      },
+      {
+        "id": "extra_fries",
+        "price_cents": 100,
+        "ineligible_items": [
+          "baklava", "tiramisu", "water", "ayran", "tarkhoun",
+          "limo_poire", "limo_grenade", "limo_raisin", "limo_feijoa", "canette", "frites"
+        ]
+      }
+    ],
+    "student_menu": {
+      "item_id": "menu_etudiant",
+      "base_price_cents": 1000,
+      "eligible_main_dishes": [
+        "kebab_classique", "sandwich_merguez", "cheeseburger", "double_cheeseburger", "riz_solo"
+      ],
+      "standard_drinks": ["canette", "water"],
+      "upgraded_drinks": [
+        "ayran", "limo_poire", "limo_grenade", "limo_raisin", "limo_feijoa", "tarkhoun"
+      ],
+      "drink_upgrade_fee_cents": 100
+    }
+  }
+}

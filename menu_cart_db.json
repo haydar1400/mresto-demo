@@ -1,0 +1,1229 @@
+{
+  "meta": {
+    "status": "preliminary",
+    "prices_note": {
+      "fr": "Prix indicatifs / préliminaires (sur place / à emporter, Nantes).",
+      "ru": "Предварительные цены (на месте / навынос, Нант).",
+      "en": "Preliminary prices (dine-in / takeaway, Nantes).",
+      "ar": "أسعار مبدئية (داخل المطعم / سفري، نانت).",
+      "es": "Precios preliminares (en local / para llevar, Nantes)."
+    },
+    "halal_note": {
+      "fr": "Recettes conçues sans alcool ni porc. La certification Halal effective sera confirmée avant le lancement commercial.",
+      "ru": "Рецептуры без алкоголя и свинины. Фактическая халяль-сертификация подлежит подтверждению перед коммерческим запуском.",
+      "en": "Recipes prepared without alcohol or pork. Official Halal certification will be confirmed prior to commercial launch.",
+      "ar": "وصفات بدون كحول أو لحم خنزير. سيتم تأكيد شهادة الحلال الرسمية قبل الإطلاق التجاري.",
+      "es": "Recetas elaboradas sin alcohol ni cerdo. La certificación Halal oficial se confirmará antes del lanzamiento comercial."
+    },
+    "currency": "EUR",
+    "free_sauces_count": 2,
+    "extra_sauce_price": 0.5,
+    "fries": {
+      "in_filling": [
+        "tacos_m",
+        "tacos_l",
+        "tacos_xl",
+        "tacos_oriental",
+        "sandwich_americain"
+      ],
+      "as_side": [
+        "assiette_kebab",
+        "assiette_poulet",
+        "assiette_merguez",
+        "menu_etudiant"
+      ],
+      "menu_side": true,
+      "labels": {
+        "filling": {
+          "fr": "Frites (incluses)",
+          "en": "Fries (included)",
+          "es": "Patatas fritas (incluidas)",
+          "ar": "بطاطس مقلية (مشمولة)",
+          "ru": "Картофель фри (включён)"
+        },
+        "side": {
+          "fr": "Frites en accompagnement (incluses)",
+          "en": "Side of fries (included)",
+          "es": "Guarnición de patatas fritas (incluida)",
+          "ar": "بطاطس مقلية جانبية (مشمولة)",
+          "ru": "Картофель фри на гарнир (включён)"
+        }
+      }
+    }
+  },
+  "sauces": [
+    {
+      "id": "blanche",
+      "extra_price": 0.5,
+      "top": true,
+      "name": {
+        "fr": "Sauce Blanche",
+        "ru": "Белый соус (Blanche)",
+        "en": "White Garlic (Blanche)",
+        "ar": "الصلصة البيضاء",
+        "es": "Salsa Blanca"
+      }
+    },
+    {
+      "id": "algerienne",
+      "extra_price": 0.5,
+      "top": true,
+      "name": {
+        "fr": "Algérienne",
+        "ru": "Алжирский (Algérienne)",
+        "en": "Algerian (Algérienne)",
+        "ar": "الجزائرية",
+        "es": "Argelina"
+      }
+    },
+    {
+      "id": "samourai",
+      "extra_price": 0.5,
+      "top": true,
+      "name": {
+        "fr": "Samouraï",
+        "ru": "Самурай (Samouraï)",
+        "en": "Samurai (Samouraï)",
+        "ar": "ساموراي",
+        "es": "Samurái"
+      }
+    },
+    {
+      "id": "harissa",
+      "extra_price": 0.5,
+      "top": true,
+      "name": {
+        "fr": "Harissa",
+        "ru": "Харисса (Harissa)",
+        "en": "Harissa",
+        "ar": "هريسة",
+        "es": "Harissa"
+      }
+    },
+    {
+      "id": "andalouse",
+      "extra_price": 0.5,
+      "top": true,
+      "name": {
+        "fr": "Andalouse",
+        "ru": "Андалузский (Andalouse)",
+        "en": "Andalouse",
+        "ar": "أندلسية",
+        "es": "Andaluza"
+      }
+    },
+    {
+      "id": "biggy",
+      "extra_price": 0.5,
+      "top": true,
+      "name": {
+        "fr": "Biggy Burger",
+        "ru": "Бигги Бургер (Biggy Burger)",
+        "en": "Biggy Burger",
+        "ar": "بيغي برغر",
+        "es": "Biggy Burger"
+      }
+    },
+    {
+      "id": "mayonnaise",
+      "extra_price": 0.5,
+      "top": false,
+      "name": {
+        "fr": "Mayonnaise",
+        "ru": "Майонез",
+        "en": "Mayonnaise",
+        "ar": "مايونيز",
+        "es": "Mayonesa"
+      }
+    },
+    {
+      "id": "ketchup",
+      "extra_price": 0.5,
+      "top": false,
+      "name": {
+        "fr": "Ketchup",
+        "ru": "Кетчуп",
+        "en": "Ketchup",
+        "ar": "كاتشب",
+        "es": "Kétchup"
+      }
+    },
+    {
+      "id": "barbecue",
+      "extra_price": 0.5,
+      "top": false,
+      "name": {
+        "fr": "Barbecue",
+        "ru": "Барбекю",
+        "en": "Barbecue",
+        "ar": "باربيكيو",
+        "es": "Barbacoa"
+      }
+    },
+    {
+      "id": "moutarde",
+      "extra_price": 0.5,
+      "top": false,
+      "name": {
+        "fr": "Moutarde",
+        "ru": "Горчица",
+        "en": "Mustard",
+        "ar": "خردل",
+        "es": "Mostaza"
+      }
+    },
+    {
+      "id": "americaine",
+      "extra_price": 0.5,
+      "top": false,
+      "name": {
+        "fr": "Américaine",
+        "ru": "Американский",
+        "en": "American",
+        "ar": "أمريكية",
+        "es": "Americana"
+      }
+    },
+    {
+      "id": "curry",
+      "extra_price": 0.5,
+      "top": false,
+      "name": {
+        "fr": "Curry",
+        "ru": "Карри",
+        "en": "Curry",
+        "ar": "كاري",
+        "es": "Curry"
+      }
+    },
+    {
+      "id": "fromagere",
+      "extra_price": 0.5,
+      "top": false,
+      "name": {
+        "fr": "Sauce Fromagère (tacos)",
+        "ru": "Сырный соус (для такос)",
+        "en": "Cheese Sauce (tacos)",
+        "ar": "صلصة الجبن (تاكوس)",
+        "es": "Salsa de Queso (tacos)"
+      }
+    }
+  ],
+  "supplements": [
+    {
+      "id": "cheese",
+      "price": 1.0,
+      "name": {
+        "fr": "Fromage (cheddar / emmental / fêta / raclette)",
+        "ru": "Сыр (чеддер / эмменталь / фета / раклет)",
+        "en": "Cheese (cheddar / emmental / feta / raclette)",
+        "ar": "جبن (شيدر / إمنتال / فيتا / راكليت)",
+        "es": "Queso (cheddar / emmental / feta / raclette)"
+      }
+    },
+    {
+      "id": "extra_meat",
+      "price": 2.5,
+      "name": {
+        "fr": "Viande supplémentaire",
+        "ru": "Дополнительное мясо",
+        "en": "Extra meat",
+        "ar": "لحم إضافي",
+        "es": "Carne extra"
+      }
+    },
+    {
+      "id": "fried_onions",
+      "price": 0.5,
+      "name": {
+        "fr": "Oignons frits croustillants",
+        "ru": "Жареный хрустящий лук",
+        "en": "Crispy fried onions",
+        "ar": "بصل مقلي مقرمش",
+        "es": "Cebolla frita crujiente"
+      }
+    },
+    {
+      "id": "egg",
+      "price": 1.0,
+      "name": {
+        "fr": "Œuf",
+        "ru": "Яйцо",
+        "en": "Egg",
+        "ar": "بيض",
+        "es": "Huevo"
+      }
+    },
+    {
+      "id": "jalapenos",
+      "price": 0.5,
+      "name": {
+        "fr": "Jalapeños / Poivrons grillés",
+        "ru": "Халапеньо / Перец гриль",
+        "en": "Jalapeños / Grilled peppers",
+        "ar": "هالابينو / فلفل مشوي",
+        "es": "Jalapeños / Pimientos a la parrilla"
+      }
+    },
+    {
+      "id": "extra_fries",
+      "price": 1.0,
+      "name": {
+        "fr": "Frites supplémentaires",
+        "en": "Extra fries",
+        "es": "Patatas fritas extra",
+        "ar": "بطاطس مقلية إضافية",
+        "ru": "Дополнительная картошка фри"
+      },
+      "ineligible_items": [
+        "baklava",
+        "tiramisu",
+        "water",
+        "ayran",
+        "tarkhoun",
+        "limo_poire",
+        "limo_grenade",
+        "limo_raisin",
+        "limo_feijoa",
+        "canette",
+        "frites"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "sandwichs",
+      "title": {
+        "fr": "1. Nos Sandwichs & Kebabs",
+        "ru": "1. Сэндвичи и кебабы",
+        "en": "1. Sandwiches & Kebabs",
+        "ar": "1. السندويشات والكباب",
+        "es": "1. Sándwiches y Kebabs"
+      },
+      "items": [
+        {
+          "id": "kebab_classique",
+          "price_solo": 8.5,
+          "price_menu": 12.5,
+          "best_seller": true,
+          "name": {
+            "fr": "Kebab Classique",
+            "ru": "Классический кебаб",
+            "en": "Classic Kebab",
+            "ar": "كباب كلاسيكي",
+            "es": "Kebab clásico"
+          },
+          "desc": {
+            "fr": "Viande kebab (180–200 g), salade, tomates, oignons rouges, sauce",
+            "ru": "Мясо кебаб (180–200 г), салат, помидоры, красный лук, соус",
+            "en": "Kebab meat (180–200 g), lettuce, tomato, red onion, sauce",
+            "ar": "لحم كباب (180–200 غ)، خس، طماطم، بصل أحمر، صلصة",
+            "es": "Carne kebab (180–200 g), lechuga, tomate, cebolla roja, salsa"
+          }
+        },
+        {
+          "id": "kebab_durum",
+          "price_solo": 9.0,
+          "price_menu": 13.0,
+          "best_seller": true,
+          "name": {
+            "fr": "Kebab Galette (Dürüm)",
+            "ru": "Кебаб в лаваше (Дюрюм)",
+            "en": "Kebab Wrap (Dürüm)",
+            "ar": "كباب دوروم (لفافة)",
+            "es": "Kebab en tortilla (Dürüm)"
+          },
+          "desc": {
+            "fr": "Galette fine 32 cm, viande kebab (180–200 g), crudités, sauce",
+            "ru": "Тонкая лепёшка 32 см, мясо кебаб (180–200 г), овощи, соус",
+            "en": "Thin 32 cm wrap, kebab meat (180–200 g), salad, sauce",
+            "ar": "لفة رقيقة 32 سم، لحم كباب (180–200 غ)، خضار، صلصة",
+            "es": "Rollo fino 32 cm, carne kebab (180–200 g), ensalada, salsa"
+          }
+        },
+        {
+          "id": "kebab_royal",
+          "price_solo": 10.0,
+          "price_menu": 14.0,
+          "name": {
+            "fr": "Kebab Royal",
+            "ru": "Королевский кебаб",
+            "en": "Royal Kebab",
+            "ar": "كباب ملكي",
+            "es": "Kebab real"
+          },
+          "desc": {
+            "fr": "Viande kebab, œuf, emmental, crudités, sauce",
+            "ru": "Мясо кебаб, яйцо, эмменталь, овощи, соус",
+            "en": "Kebab meat, egg, emmental, salad, sauce",
+            "ar": "لحم كباب، بيض، إمنتال، خضار، صلصة",
+            "es": "Carne kebab, huevo, emmental, ensalada, salsa"
+          }
+        },
+        {
+          "id": "maxi_kebab",
+          "price_solo": 11.5,
+          "price_menu": 15.5,
+          "name": {
+            "fr": "Maxi Kebab (Double)",
+            "ru": "Макси-кебаб (двойной)",
+            "en": "Maxi Kebab (Double)",
+            "ar": "كباب ماكسي (مضاعف)",
+            "es": "Kebab maxi (doble)"
+          },
+          "desc": {
+            "fr": "Double viande (320–380 g), crudités, sauce",
+            "ru": "Двойная порция мяса (320–380 г), овощи, соус",
+            "en": "Double meat (320–380 g), salad, sauce",
+            "ar": "لحم مضاعف (320–380 غ)، خضار، صلصة",
+            "es": "Doble carne (320–380 g), ensalada, salsa"
+          }
+        },
+        {
+          "id": "kebab_mini",
+          "price_solo": 6.5,
+          "price_menu": 9.5,
+          "name": {
+            "fr": "Kebab Mini / Enfant",
+            "ru": "Мини-кебаб (детский)",
+            "en": "Mini Kebab (Kids)",
+            "ar": "كباب صغير (للأطفال)",
+            "es": "Kebab mini (infantil)"
+          },
+          "desc": {
+            "fr": "Petite galette 20 cm, 100–120 g de viande",
+            "ru": "Маленькая лепёшка 20 см, 100–120 г мяса",
+            "en": "Small 20 cm wrap, 100–120 g meat",
+            "ar": "لفة صغيرة 20 سم، 100–120 غ لحم",
+            "es": "Rollo 20 cm, 100–120 g carne"
+          }
+        },
+        {
+          "id": "sandwich_americain",
+          "price_solo": 9.0,
+          "price_menu": 13.0,
+          "name": {
+            "fr": "Sandwich Américain",
+            "ru": "Американский сэндвич",
+            "en": "American Sandwich",
+            "ar": "ساندويتش أمريكي",
+            "es": "Sándwich americano"
+          },
+          "desc": {
+            "fr": "Baguette, steak haché, oignons grillés, cheddar, frites, sauce",
+            "ru": "Багет, говяжий стейк, жареный лук, чеддер, фри, соус",
+            "en": "Baguette, beef patty, grilled onions, cheddar, fries, sauce",
+            "ar": "باجيت، لحم مفروم، بصل مشوي، شيدر، بطاطس، صلصة",
+            "es": "Baguette, filete ternera, cebolla plancha, cheddar, patatas, salsa"
+          }
+        },
+        {
+          "id": "sandwich_poulet",
+          "price_solo": 9.5,
+          "price_menu": 13.5,
+          "name": {
+            "fr": "Sandwich Poulet Mariné",
+            "ru": "Сэндвич с маринованной курицей",
+            "en": "Marinated Chicken Sandwich",
+            "ar": "ساندويتش دجاج متبل",
+            "es": "Sándwich de pollo marinado"
+          },
+          "desc": {
+            "fr": "Blanc de poulet mariné curry/épices, cheddar, crudités, sauce",
+            "ru": "Куриное филе в маринаде карри, чеддер, овощи, соус",
+            "en": "Curry-marinated chicken breast, cheddar, salad, sauce",
+            "ar": "صدر دجاج بالكاري، شيدر، خضار، صلصة",
+            "es": "Pechuga marinada curry, cheddar, ensalada, salsa"
+          }
+        },
+        {
+          "id": "sandwich_kofte",
+          "price_solo": 9.5,
+          "price_menu": 13.5,
+          "name": {
+            "fr": "Sandwich Köfte Maison",
+            "ru": "Сэндвич с домашней кёфте",
+            "en": "Homemade Köfte Sandwich",
+            "ar": "ساندويتش كفتة منزلية",
+            "es": "Sándwich de köfte casero"
+          },
+          "desc": {
+            "fr": "Köfte bœuf épicé grillé, oignons rouges, tomates, persil, sauce",
+            "ru": "Пряные говяжьи котлетки, красный лук, томаты, петрушка, соус",
+            "en": "Spiced grilled beef köfte, red onion, tomato, parsley, sauce",
+            "ar": "كفتة بقري متبلة، بصل أحمر، طماطم، بقدونس، صلصة",
+            "es": "Köfte especiado, cebolla roja, tomate, perejil, salsa"
+          }
+        },
+        {
+          "id": "sandwich_merguez",
+          "price_solo": 9.0,
+          "price_menu": 13.0,
+          "name": {
+            "fr": "Sandwich Merguez",
+            "ru": "Сэндвич с мергезом",
+            "en": "Merguez Sandwich",
+            "ar": "ساندويتش مرقاز",
+            "es": "Sándwich de merguez"
+          },
+          "desc": {
+            "fr": "Merguez grillées, crudités, sauce au choix",
+            "ru": "Колбаски мергез на гриле, овощи, соус на выбор",
+            "en": "Grilled merguez sausages, salad, sauce",
+            "ar": "مرغاز مشوي، خضار، صلصة",
+            "es": "Salchichas merguez a la parrilla, ensalada, salsa"
+          }
+        },
+        {
+          "id": "sandwich_cordon_bleu",
+          "price_solo": 9.0,
+          "price_menu": 13.0,
+          "name": {
+            "fr": "Sandwich Cordon Bleu / Tenders",
+            "ru": "Сэндвич с кордон-блю / стрипсами",
+            "en": "Cordon Bleu / Chicken Tenders Sandwich",
+            "ar": "ساندويتش كوردون بلو / شرائح دجاج",
+            "es": "Sándwich de cordon bleu / tiras de pollo"
+          },
+          "desc": {
+            "fr": "Cordon bleu ou tenders de poulet, crudités, sauce",
+            "ru": "Кордон блю или куриные стрипсы, овощи, соус",
+            "en": "Cordon bleu or chicken tenders, salad, sauce",
+            "ar": "كوردون بلو أو تندرز دجاج، خضار، صلصة",
+            "es": "Cordon bleu o tenders de pollo, ensalada, salsa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "title": {
+        "fr": "2. Nos Burgers",
+        "ru": "2. Бургеры",
+        "en": "2. Burgers",
+        "ar": "2. البرغر",
+        "es": "2. Hamburguesas"
+      },
+      "items": [
+        {
+          "id": "hamburger",
+          "price_solo": 5.0,
+          "price_menu": 8.5,
+          "name": {
+            "fr": "Hamburger",
+            "ru": "Гамбургер",
+            "en": "Hamburger",
+            "ar": "هامبرغر",
+            "es": "Hamburguesa"
+          },
+          "desc": {
+            "fr": "Steak haché 45 g, ketchup",
+            "ru": "Говяжья котлета 45 г, кетчуп",
+            "en": "45 g beef patty, ketchup",
+            "ar": "شريحة لحم 45 غ، كاتشب",
+            "es": "Hamburguesa 45 g, kétchup"
+          }
+        },
+        {
+          "id": "cheeseburger",
+          "price_solo": 5.5,
+          "price_menu": 9.0,
+          "name": {
+            "fr": "Cheeseburger",
+            "ru": "Чизбургер",
+            "en": "Cheeseburger",
+            "ar": "تشيز برغر",
+            "es": "Hamburguesa con queso"
+          },
+          "desc": {
+            "fr": "Steak 45 g, cheddar, cornichons, oignons, sauce burger",
+            "ru": "Котлета 45 г, чеддер, корнишоны, лук, соус бургер",
+            "en": "45 g patty, cheddar, pickles, onions, burger sauce",
+            "ar": "شريحة 45 غ، شيدر، مخلل، بصل، صلصة برغر",
+            "es": "Hamburguesa 45 g, cheddar, pepinillos, cebolla, salsa burger"
+          }
+        },
+        {
+          "id": "double_cheeseburger",
+          "price_solo": 6.0,
+          "price_menu": 9.5,
+          "name": {
+            "fr": "Double Cheeseburger",
+            "ru": "Двойной чизбургер",
+            "en": "Double Cheeseburger",
+            "ar": "تشيز برغر مزدوج",
+            "es": "Hamburguesa doble con queso"
+          },
+          "desc": {
+            "fr": "2 steaks 45 g, double cheddar, cornichons, oignons, sauce",
+            "ru": "2 котлеты 45 г, двойной чеддер, корнишоны, лук, соус",
+            "en": "2x 45 g patties, double cheddar, pickles, onions, sauce",
+            "ar": "شريحتان 45 غ، دبل شيدر، مخلل، بصل، صلصة",
+            "es": "2 hamburguesas 45 g, doble cheddar, pepinillos, cebolla, salsa"
+          }
+        },
+        {
+          "id": "burger_new_york",
+          "price_solo": 9.5,
+          "price_menu": 13.5,
+          "name": {
+            "fr": "Le New York",
+            "ru": "Бургер «Нью-Йорк»",
+            "en": "New York Burger",
+            "ar": "برغر نيويورك",
+            "es": "Hamburguesa Nueva York"
+          },
+          "desc": {
+            "fr": "Steak 120 g, cheddar, salade, tomates, oignons, ketchup-moutarde",
+            "ru": "Стейк 120 г, чеддер, салат, томаты, лук, кетчуп-горчица",
+            "en": "120 g patty, cheddar, lettuce, tomato, onions, ketchup-mustard",
+            "ar": "ستيك 120 غ، شيدر، خس، طماطم، بصل، كاتشب وخردل",
+            "es": "Carne 120 g, cheddar, lechuga, tomate, cebolla, kétchup-mostaza"
+          }
+        },
+        {
+          "id": "burger_montagnard",
+          "price_solo": 9.5,
+          "price_menu": 13.5,
+          "name": {
+            "fr": "Le Montagnard",
+            "ru": "Горный бургер",
+            "en": "Mountain Burger",
+            "ar": "برغر الجبل",
+            "es": "Hamburguesa de montaña"
+          },
+          "desc": {
+            "fr": "Steak 120 g, raclette, pomme de terre, sauce fromagère",
+            "ru": "Стейк 120 г, раклет, картофель, сырный соус",
+            "en": "120 g patty, raclette, potato, cheese sauce",
+            "ar": "ستيك 120 غ، راكليت، بطاطس، صلصة جبن",
+            "es": "Carne 120 g, raclette, patata, salsa de queso"
+          }
+        },
+        {
+          "id": "burger_signature",
+          "price_solo": 10.5,
+          "price_menu": 14.5,
+          "name": {
+            "fr": "Le Signature",
+            "ru": "Фирменный бургер",
+            "en": "Signature Burger",
+            "ar": "البرغر الخاص بالمطعم",
+            "es": "Hamburguesa de la casa"
+          },
+          "desc": {
+            "fr": "Steak 120 g + poulet pané, cheddar, crudités, sauce burger",
+            "ru": "Стейк 120 г + панированная курица, чеддер, овощи, соус",
+            "en": "120 g patty + breaded chicken, cheddar, salad, burger sauce",
+            "ar": "ستيك 120 غ + دجاج مقرمش، شيدر، خضار، صلصة",
+            "es": "Carne 120 g + pollo empanado, cheddar, ensalada, salsa burger"
+          }
+        },
+        {
+          "id": "veggie_burger",
+          "price_solo": 9.0,
+          "price_menu": 13.0,
+          "name": {
+            "fr": "Le Végé Burger",
+            "ru": "Вегетарианский бургер",
+            "en": "Veggie Burger",
+            "ar": "برغر نباتي",
+            "es": "Hamburguesa vegetariana"
+          },
+          "desc": {
+            "fr": "Steak végétarien, cheddar, crudités, sauce burger",
+            "ru": "Вегетарианский стейк, чеддер, овощи, соус бургер",
+            "en": "Veggie patty, cheddar, salad, burger sauce",
+            "ar": "ستيك نباتي، شيدر، خضار، صلصة",
+            "es": "Hamburguesa vegetal, cheddar, ensalada, salsa burger"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tacos",
+      "title": {
+        "fr": "3. Nos French Tacos",
+        "ru": "3. Французские тако",
+        "en": "3. French Tacos",
+        "ar": "3. التاكوس الفرنسي",
+        "es": "3. Tacos franceses"
+      },
+      "items": [
+        {
+          "id": "tacos_m",
+          "price_solo": 8.5,
+          "price_menu": 12.5,
+          "name": {
+            "fr": "Tacos M",
+            "ru": "Французский тако M",
+            "en": "French Tacos M",
+            "ar": "تاكوس فرنسي M",
+            "es": "Taco francés M"
+          },
+          "desc": {
+            "fr": "1 viande (~130–150 g), frites, sauce fromagère + sauce",
+            "ru": "1 мясо (~130–150 г), фри, сырный соус + соус",
+            "en": "1 meat (~130–150 g), fries, cheese sauce + sauce",
+            "ar": "لحم واحد (~130–150 غ)، بطاطس، صلصة جبن + صلصة",
+            "es": "1 carne (~130–150 g), patatas, salsa de queso + salsa"
+          }
+        },
+        {
+          "id": "tacos_l",
+          "price_solo": 10.5,
+          "price_menu": 14.5,
+          "best_seller": true,
+          "name": {
+            "fr": "Tacos L",
+            "ru": "Французский тако L",
+            "en": "French Tacos L",
+            "ar": "تاكوس فرنسي L",
+            "es": "Taco francés L"
+          },
+          "desc": {
+            "fr": "2 viandes (~220–250 g), frites, sauce fromagère + sauce",
+            "ru": "2 мяса (~220–250 г), фри, сырный соус + соус",
+            "en": "2 meats (~220–250 g), fries, cheese sauce + sauce",
+            "ar": "لحمان (~220–250 غ)، بطاطس، صلصة جبن + صلصة",
+            "es": "2 carnes (~220–250 g), patatas, salsa de queso + salsa"
+          }
+        },
+        {
+          "id": "tacos_xl",
+          "price_solo": 13.0,
+          "price_menu": 17.0,
+          "name": {
+            "fr": "Tacos XL",
+            "ru": "Французский тако XL",
+            "en": "French Tacos XL",
+            "ar": "تاكوس فرنسي XL",
+            "es": "Taco francés XL"
+          },
+          "desc": {
+            "fr": "3 viandes (double galette, ~320–380 g), frites, sauce fromagère",
+            "ru": "3 мяса (двойная лепёшка, ~320–380 г), фри, сырный соус",
+            "en": "3 meats (double wrap, ~320–380 g), fries, cheese sauce",
+            "ar": "3 لحوم (خبز مزدوج، ~320–380 غ)، بطاطس، صلصة جبن",
+            "es": "3 carnes (doble tortilla, ~320–380 g), patatas, salsa de queso"
+          }
+        },
+        {
+          "id": "tacos_oriental",
+          "price_solo": 12.5,
+          "price_menu": 16.5,
+          "name": {
+            "fr": "Tacos L'Oriental",
+            "ru": "Французский тако по-восточному",
+            "en": "Oriental French Tacos",
+            "ar": "تاكوس فرنسي شرقي",
+            "es": "Taco francés oriental"
+          },
+          "desc": {
+            "fr": "Köfte, Merguez, cheddar, frites, sauce fromagère",
+            "ru": "Кёфте, Мергез, чеддер, фри, сырный соус",
+            "en": "Köfte, Merguez, cheddar, fries, cheese sauce",
+            "ar": "كفتة، مرغاز، شيدر، بطاطس، صلصة جبن",
+            "es": "Köfte, Merguez, cheddar, patatas, salsa de queso"
+          }
+        }
+      ]
+    },
+    {
+      "id": "assiettes",
+      "title": {
+        "fr": "4. Nos Assiettes & Grillades",
+        "ru": "4. Тарелки и Гриль (Шашлыки)",
+        "en": "4. Plates & Grill (Skewers)",
+        "ar": "4. الصحون والمشويات",
+        "es": "4. Platos y Parrilla"
+      },
+      "items": [
+        {
+          "id": "assiette_kebab",
+          "price": 14.0,
+          "best_seller": true,
+          "name": {
+            "fr": "Assiette Kebab",
+            "ru": "Кебаб на тарелке",
+            "en": "Kebab Plate",
+            "ar": "طبق كباب",
+            "es": "Plato de kebab"
+          },
+          "desc": {
+            "fr": "250–300 g viande kebab, boulgour/riz, frites, crudités",
+            "ru": "250–300 г мяса кебаб, булгур/рис, фри, салат",
+            "en": "250–300 g kebab meat, bulgur/rice, fries, salad",
+            "ar": "250–300 غ لحم كباب، برغل/أرز، بطاطس، سلطة",
+            "es": "250–300 g carne kebab, bulgur/arroz, patatas, ensalada"
+          }
+        },
+        {
+          "id": "assiette_poulet",
+          "price": 15.0,
+          "name": {
+            "fr": "Assiette Poulet / Escalope",
+            "ru": "Курица / эскалоп на тарелке",
+            "en": "Chicken / Escalope Plate",
+            "ar": "طبق دجاج / إسكالوب",
+            "es": "Plato de pollo / escalope"
+          },
+          "desc": {
+            "fr": "250 g poulet mariné, boulgour/riz, frites, crudités",
+            "ru": "250 г маринованного куриного филе, гарнир, салат",
+            "en": "250 g marinated chicken, sides, salad",
+            "ar": "250 غ دجاج متبل، مقبلات، سلطة",
+            "es": "250 g pollo marinado, guarnición, ensalada"
+          }
+        },
+        {
+          "id": "assiette_kofte",
+          "price": 15.0,
+          "name": {
+            "fr": "Assiette Köfte / Adana",
+            "ru": "Кёфте / адана на тарелке",
+            "en": "Köfte / Adana Plate",
+            "ar": "طبق كفتة / كباب أضنة",
+            "es": "Plato de köfte / Adana"
+          },
+          "desc": {
+            "fr": "250 g köfte maison ou Adana épicé, garniture, crudités",
+            "ru": "250 г кёфте или острой Аданы, гарнир, салат",
+            "en": "250 g homemade köfte or spicy Adana, sides, salad",
+            "ar": "250 غ كفتة منزلية أو أضنة حار، مقبلات، سلطة",
+            "es": "250 g köfte casero o Adana picante, guarnición, ensalada"
+          }
+        },
+        {
+          "id": "assiette_merguez",
+          "price": 14.5,
+          "name": {
+            "fr": "Assiette Merguez",
+            "ru": "Мергез на тарелке",
+            "en": "Merguez Plate",
+            "ar": "طبق مرقاز",
+            "es": "Plato de merguez"
+          },
+          "desc": {
+            "fr": "4 merguez grillées, boulgour/riz, frites, crudités",
+            "ru": "4 колбаски мергез на гриле, гарнир, салат",
+            "en": "4 grilled merguez sausages, sides, salad",
+            "ar": "4 قطع مرغاز مشوي، مقبلات، سلطة",
+            "es": "4 salchichas merguez a la parrilla, guarnición, ensalada"
+          }
+        },
+        {
+          "id": "brochette_agneau",
+          "price": 16.5,
+          "name": {
+            "fr": "Brochette d'Agneau Classique",
+            "ru": "Классический шашлык из ягнятины",
+            "en": "Classic Lamb Skewer",
+            "ar": "سيخ لحم ضأن كلاسيكي",
+            "es": "Brocheta clásica de cordero"
+          },
+          "desc": {
+            "fr": "Brochette d'agneau grillée, garniture, crudités",
+            "ru": "Классический шашлык из ягнятины, гарнир, салат",
+            "en": "Grilled lamb shashlik, sides, salad",
+            "ar": "سيخ غنم مشوي كلاسيكي، مقبلات، سلطة",
+            "es": "Brocheta clásica de cordero, guarnición, ensalada"
+          }
+        },
+        {
+          "id": "brochette_poulet",
+          "price": 14.5,
+          "name": {
+            "fr": "Brochette de Poulet (Blanc)",
+            "ru": "Шашлык из куриной грудки",
+            "en": "Chicken Breast Skewer",
+            "ar": "سيخ صدر دجاج",
+            "es": "Brocheta de pechuga de pollo"
+          },
+          "desc": {
+            "fr": "Brochette de blanc de poulet mariné, garniture, crudités",
+            "ru": "Маринованная куриная грудка на шампуре, гарнир, салат",
+            "en": "Marinated grilled chicken skewer, sides, salad",
+            "ar": "سيخ صدر دجاج متبل ومشوي، مقبلات، سلطة",
+            "es": "Brocheta de pechuga de pollo marinada, guarnición, ensalada"
+          }
+        },
+        {
+          "id": "brochette_saumon",
+          "price": 17.5,
+          "name": {
+            "fr": "Brochette de Saumon",
+            "ru": "Шашлык из сёмги",
+            "en": "Salmon Skewer",
+            "ar": "سيخ سلمون",
+            "es": "Brocheta de salmón"
+          },
+          "desc": {
+            "fr": "Pavés de saumon grillés, garniture, crudités",
+            "ru": "Кусочки сёмги на гриле, гарнир, салат",
+            "en": "Grilled salmon fillet skewer, sides, salad",
+            "ar": "قطع سلمون مشوية، مقبلات، سلطة",
+            "es": "Dados de salmón a la parrilla, guarnición, ensalada"
+          }
+        },
+        {
+          "id": "brochette_legumes",
+          "price": 13.5,
+          "name": {
+            "fr": "Brochette Légumes & Pommes de Terre",
+            "ru": "Шашлык из овощей и картофеля",
+            "en": "Vegetable & Potato Skewer",
+            "ar": "سيخ خضار وبطاطس",
+            "es": "Brocheta de verduras y patatas"
+          },
+          "desc": {
+            "fr": "Pommes de terre, tomates, aubergines, poivrons verts grillés",
+            "ru": "Картофель, томаты, баклажаны, зелёный перец на гриле",
+            "en": "Grilled potatoes, tomatoes, eggplant, green peppers",
+            "ar": "بطاطس، طماطم، باذنجان وفلفل أخضر مشوي",
+            "es": "Patatas, tomates, berenjenas y pimientos verdes"
+          }
+        },
+        {
+          "id": "assiette_mixte",
+          "price": 18.5,
+          "best_seller": true,
+          "name": {
+            "fr": "Assiette Mixte (3 viandes)",
+            "ru": "Мясное ассорти (3 вида мяса)",
+            "en": "Mixed Plate (3 Meats)",
+            "ar": "طبق مشكل (3 أنواع من اللحوم)",
+            "es": "Plato mixto (3 carnes)"
+          },
+          "desc": {
+            "fr": "Kebab + poulet + köfte / merguez (~350–400 g), garniture, crudités",
+            "ru": "Кебаб + курица + кёфте / мергез (~350–400 г), гарнир, салат",
+            "en": "Kebab + chicken + köfte / merguez (~350–400 g), sides, salad",
+            "ar": "كباب + دجاج + كفتة / مرغاز (~350–400 غ)، مقبلات، سلطة",
+            "es": "Kebab + pollo + köfte / merguez (~350–400 g), guarnición, ensalada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "specialites",
+      "title": {
+        "fr": "5. Spécialités Traditionnelles (Dovga & Plov)",
+        "ru": "5. Традиционные блюда (Довга и Плов)",
+        "en": "5. Traditional Specialties (Dovga & Plov)",
+        "ar": "5. أطباق تقليدية (دوفغا وبلوف)",
+        "es": "5. Especialidades (Dovga & Plov)"
+      },
+      "items": [
+        {
+          "id": "dovga_solo",
+          "price": 6.0,
+          "name": {
+            "fr": "Dovga (Bol Solo)",
+            "ru": "Довга (отдельная порция)",
+            "en": "Dovga (Single Bowl)",
+            "ar": "دوفغا (وعاء فردي)",
+            "es": "Dovga (cuenco individual)"
+          },
+          "desc": {
+            "fr": "Soupe azerbaïdjanaise froide ou tiède au yaourt et herbes fraîches",
+            "ru": "Азербайджанский холодный/тёплый суп на йогурте с зеленью",
+            "en": "Cold or warm Azerbaijani yogurt soup with fresh herbs",
+            "ar": "حساء لبن أذربيجاني بارد أو دافئ مع أعشاب طازجة",
+            "es": "Sopa azerbaiyana fría o tibia de yogur con hierbas"
+          }
+        },
+        {
+          "id": "dovga_pain",
+          "price": 7.0,
+          "name": {
+            "fr": "Dovga (avec pain chaud)",
+            "ru": "Довга с горячим хлебом",
+            "en": "Dovga with Warm Bread",
+            "ar": "دوفغا مع خبز ساخن",
+            "es": "Dovga con pan caliente"
+          },
+          "desc": {
+            "fr": "Bol de Dovga servi avec pain chaud",
+            "ru": "Порция Довги с тёплым хлебом",
+            "en": "Bowl of Dovga served with warm bread",
+            "ar": "وعاء دوفغا يُقدم مع خبز ساخن",
+            "es": "Cuenco de Dovga con pan caliente"
+          }
+        },
+        {
+          "id": "plov_solo",
+          "price": 11.5,
+          "name": {
+            "fr": "Assiette Plov (Solo)",
+            "ru": "Плов (отдельная порция)",
+            "en": "Plov (Single Plate)",
+            "ar": "بلوف (طبق فردي)",
+            "es": "Plov (plato individual)"
+          },
+          "desc": {
+            "fr": "Riz pilaf traditionnel, carottes, épices",
+            "ru": "Традиционный плов (рис, морковь, специи)",
+            "en": "Traditional pilaf rice, carrots, spices",
+            "ar": "أرز بلوف تقليدي، جزر، بهارات",
+            "es": "Arroz pilaf tradicional, zanahorias, especias"
+          }
+        },
+        {
+          "id": "plov_menu",
+          "price": 14.0,
+          "name": {
+            "fr": "Menu Plov",
+            "ru": "Меню с пловом",
+            "en": "Plov Menu",
+            "ar": "وجبة بلوف",
+            "es": "Menú de plov"
+          },
+          "desc": {
+            "fr": "Assiette Plov + boisson 33 cl",
+            "ru": "Плов + напиток 33 cl",
+            "en": "Plov Plate + 33 cl drink",
+            "ar": "صحن بلوف + مشروب 33 سل",
+            "es": "Plato Plov + bebida 33 cl"
+          }
+        },
+        {
+          "id": "plov_complet",
+          "price": 15.5,
+          "name": {
+            "fr": "Menu Complet Plov",
+            "ru": "Полное меню с пловом",
+            "en": "Complete Plov Menu",
+            "ar": "وجبة بلوف كاملة",
+            "es": "Menú completo de plov"
+          },
+          "desc": {
+            "fr": "Assiette Plov + crudités + boisson + sauce",
+            "ru": "Плов + салат + напиток + соус",
+            "en": "Plov Plate + salad + drink + sauce",
+            "ar": "صحن بلوف + سلطة + مشروب + صلصة",
+            "es": "Plato Plov + ensalada + bebida + salsa"
+          }
+        },
+        {
+          "id": "riz_solo",
+          "price": 10.5,
+          "name": {
+            "fr": "Assiette Riz Parfumé (Solo)",
+            "ru": "Ароматный рис (отдельная порция)",
+            "en": "Fragrant Rice (Single Plate)",
+            "ar": "أرز معطر (طبق فردي)",
+            "es": "Arroz aromático (plato individual)"
+          },
+          "desc": {
+            "fr": "Riz basmati / jasmin",
+            "ru": "Рис басмати / жасмин",
+            "en": "Basmati / jasmine rice",
+            "ar": "أرز بسمتي / ياسمين",
+            "es": "Arroz basmati / jazmín"
+          }
+        },
+        {
+          "id": "riz_menu",
+          "price": 13.0,
+          "name": {
+            "fr": "Menu Riz Parfumé",
+            "ru": "Меню с ароматным рисом",
+            "en": "Fragrant Rice Menu",
+            "ar": "وجبة أرز معطر",
+            "es": "Menú de arroz aromático"
+          },
+          "desc": {
+            "fr": "Assiette Riz + boisson 33 cl",
+            "ru": "Рис + напиток 33 cl",
+            "en": "Rice Plate + 33 cl drink",
+            "ar": "صحن أرز + مشروب 33 سل",
+            "es": "Plato Arroz + bebida 33 cl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "student",
+      "title": {
+        "fr": "6. Menu Étudiant",
+        "ru": "6. Студенческое меню",
+        "en": "6. Student Menu",
+        "ar": "6. مينيو الطلاب",
+        "es": "6. Menú Estudiante"
+      },
+      "items": [
+        {
+          "id": "menu_etudiant",
+          "price": 10.0,
+          "name": {
+            "fr": "Menu Étudiant",
+            "ru": "Студенческое меню",
+            "en": "Student Menu",
+            "ar": "وجبة الطلاب",
+            "es": "Menú estudiantil"
+          },
+          "desc": {
+            "fr": "1 plat au choix (Kebab Classique / Merguez / Cheeseburger / Double Cheeseburger / Riz Parfumé) + frites + canette 33 cl + 1–2 sauces. Carte étudiante requise.",
+            "ru": "1 блюдо на выбор (Кебаб Классик / Мергез / Чизбургер / Дабл Чизбургер / Ароматный рис) + фри + банка 33 cl + 1–2 соуса. Студенческий билет.",
+            "en": "1 main (Classic Kebab / Merguez / Cheeseburger / Double Cheeseburger / Fragrant Rice) + fries + 33 cl can + 1–2 sauces. Student ID required.",
+            "ar": "طبق رئيسي واحد (كباب كلاسيكي / مرغاز / تشيز برغر / دبل تشيز برغر / أرز معطر) + بطاطس + علبة 33 سل + 1–2 صلصة. البطاقة الجامعية مطلوبة.",
+            "es": "1 principal (Kebab Clásico / Merguez / Cheeseburger / Double Cheeseburger / Arroz) + patatas + lata 33 cl + 1–2 salsas. Carné de estudiante."
+          }
+        }
+      ]
+    },
+    {
+      "id": "accompagnements",
+      "title": {
+        "fr": "7. Accompagnements",
+        "en": "7. Sides",
+        "es": "7. Guarniciones",
+        "ar": "7. أطباق جانبية",
+        "ru": "7. Гарниры"
+      },
+      "items": [
+        {
+          "id": "frites",
+          "price": 2.5,
+          "name": {
+            "fr": "Frites – portion",
+            "en": "French fries – portion",
+            "es": "Patatas fritas – ración",
+            "ar": "بطاطس مقلية – حصة",
+            "ru": "Картофель фри — порция"
+          },
+          "desc": {
+            "fr": "Frites dorées et croustillantes, jusqu’à 2 sauces au choix incluses.",
+            "en": "Golden crispy fries, up to 2 sauces of your choice included.",
+            "es": "Patatas fritas doradas y crujientes, hasta 2 salsas incluidas.",
+            "ar": "بطاطس مقلية ذهبية ومقرمشة، مع اختيار صلصتين كحد أقصى ضمن السعر.",
+            "ru": "Золотистый хрустящий картофель фри, до 2 соусов на выбор включено."
+          }
+        }
+      ]
+    },
+    {
+      "id": "desserts_boissons",
+      "title": {
+        "fr": "8. Desserts & Boissons (Sans Alcool)",
+        "ru": "8. Десерты и напитки (Без алкоголя)",
+        "en": "8. Desserts & Drinks (Alcohol-Free)",
+        "ar": "8. الحلويات والمشروبات (خالية من الكحول)",
+        "es": "8. Postres y Bebidas (Sin Alcohol)"
+      },
+      "items": [
+        {
+          "id": "baklava",
+          "price": 3.5,
+          "name": {
+            "fr": "Baklava (1 pièce)",
+            "ru": "Пахлава (1 шт.)",
+            "en": "Baklava (1 Piece)",
+            "ar": "بقلاوة (قطعة واحدة)",
+            "es": "Baklava (1 ud.)"
+          }
+        },
+        {
+          "id": "tiramisu",
+          "price": 4.0,
+          "name": {
+            "fr": "Tiramisu (sans alcool)",
+            "ru": "Тирамису (без алкоголя)",
+            "en": "Tiramisu (Alcohol-Free)",
+            "ar": "تيراميسو (بدون كحول)",
+            "es": "Tiramisú (sin alcohol)"
+          }
+        },
+        {
+          "id": "water",
+          "price": 1.5,
+          "name": {
+            "fr": "Eau plate / gazeuse 50 cl",
+            "ru": "Вода без газа / газированная, 500 мл",
+            "en": "Still / Sparkling Water, 50 cl",
+            "ar": "ماء عادي / غازي، 50 سل",
+            "es": "Agua sin gas / con gas, 50 cl"
+          }
+        },
+        {
+          "id": "ayran",
+          "price": 2.5,
+          "name": {
+            "fr": "Ayran",
+            "ru": "Айран",
+            "en": "Ayran",
+            "ar": "عيران",
+            "es": "Ayran"
+          }
+        },
+        {
+          "id": "tarkhoun",
+          "price": 3.0,
+          "name": {
+            "fr": "Estragon / Tarkhoun",
+            "ru": "Тархун",
+            "en": "Tarragon Lemonade (Tarkhoun)",
+            "ar": "ليمونادة الطرخون",
+            "es": "Limonada de estragón (Tarkhoun)"
+          }
+        },
+        {
+          "id": "limo_poire",
+          "price": 3.0,
+          "name": {
+            "fr": "Limonade à la Poire",
+            "ru": "Грушевый лимонад",
+            "en": "Pear Lemonade",
+            "ar": "ليمونادة الكمثرى",
+            "es": "Limonada de pera"
+          }
+        },
+        {
+          "id": "limo_grenade",
+          "price": 3.0,
+          "name": {
+            "fr": "Limonade à la Grenade",
+            "ru": "Гранатовый лимонад",
+            "en": "Pomegranate Lemonade",
+            "ar": "ليمونادة الرمان",
+            "es": "Limonada de granada"
+          }
+        },
+        {
+          "id": "limo_raisin",
+          "price": 3.0,
+          "name": {
+            "fr": "Limonade au Raisin",
+            "ru": "Виноградный лимонад",
+            "en": "Grape Lemonade",
+            "ar": "ليمونادة العنب",
+            "es": "Limonada de uva"
+          }
+        },
+        {
+          "id": "limo_feijoa",
+          "price": 3.0,
+          "name": {
+            "fr": "Limonade au Feijoa",
+            "ru": "Лимонад из фейхоа",
+            "en": "Feijoa Lemonade",
+            "ar": "ليمونادة الفيجوا",
+            "es": "Limonada de feijoa"
+          }
+        },
+        {
+          "id": "canette",
+          "price": 2.0,
+          "name": {
+            "fr": "Canette 33 cl (Coca, Fanta, Oasis, Ice Tea, Sprite)",
+            "ru": "Напиток в банке, 330 мл",
+            "en": "Canned Soft Drink, 33 cl",
+            "ar": "مشروب معلب، 33 سل",
+            "es": "Refresco en lata, 33 cl"
+          }
+        }
+      ]
+    }
+  ]
+}

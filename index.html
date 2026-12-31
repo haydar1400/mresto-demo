@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="M'RESTO - Le goût de la générosité. Cuisine halal moderne, fusion européenne et orientale.">
+    <title>M'RESTO - Le goût de la générosité</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Cormorant+SC:wght@400;600;700&family=Cairo:wght@400;600;700&family=Amiri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="final.css?v=1.2.1">
+</head>
+<body>
+    <!-- Cinematic Video Intro Overlay -->
+    <div id="video-intro" class="video-intro-overlay">
+        <video id="intro-video" playsinline muted autoplay>
+            <source src="assets/MRESTO-Grill-Intro-Natural-90.mp4" type="video/mp4">
+            Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <button type="button" id="intro-sound-btn" class="intro-sound-btn" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="intro-sound-wave" d="M15 9a4 4 0 0 1 0 6M18 5a9 9 0 0 1 0 14"/><path class="intro-sound-cross" d="m16 9 6 6m0-6-6 6"/></svg>
+            <span id="intro-sound-label">Activer le son</span>
+        </button>
+        <button id="skip-intro-btn" class="skip-intro-btn" aria-label="Passer la vidéo">Passer</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header home-header">
+        <nav class="nav" role="navigation" aria-label="Navigation principale">
+            <div class="nav-left">
+                <div class="logo-container">
+                    <div class="logo-flipper" id="logoFlipper">
+                        <div class="logo-front">
+                            <img src="assets/asset-10.webp" alt="M'RESTO Logo" class="logo-img">
+                        </div>
+                        <div class="logo-back">
+                            <span class="logo-merci">Merci</span>
+                        </div>
+                    </div>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#carte" class="nav-link" data-i18n="nav.menu">La carte</a></li>
+                    <li><a href="#composer" class="nav-link" data-i18n="nav.composer">Composer mon menu</a></li>
+                    <li><a href="#concept" class="nav-link" data-i18n="nav.concept">Notre concept</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <!-- Sound & Voice Controls (Framework for T004C) -->
+                <div class="audio-controls">
+                    <button class="audio-btn" id="soundToggle" aria-label="Son atmosphérique" title="Son atmosphérique">
+                        <svg class="audio-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                        <svg class="audio-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    </button>
+                    <button class="audio-btn" id="voiceToggle" aria-label="Voix off" title="Voix off">
+                        <svg class="audio-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        <svg class="audio-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                    </button>
+                </div>
+
+                <div class="language-switcher">
+                    <button class="lang-btn" data-lang="fr" aria-label="Français">FR</button>
+                    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+                    <button class="lang-btn" data-lang="es" aria-label="Español">ES</button>
+                    <button class="lang-btn" data-lang="ar" aria-label="العربية">&#1593;&#1585;&#1576;&#1610;</button>
+                    <button class="lang-btn" data-lang="ru" aria-label="Русский">RU</button>
+                </div>
+                <button class="cart-btn" aria-label="Mon panier">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 2L3 9h18l-6-7z"/>
+                        <path d="M3 9h18v12H3z"/>
+                        <path d="M9 21v-4M15 21v-4"/>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-image" style="background-image: url('assets/asset-08.png');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="hero.title">M'RESTO</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">Le goût de la générosité.</p>
+            <div class="hero-buttons">
+                <a href="#carte" class="btn btn-primary" data-i18n="hero.btn.discover">Découvrir la carte</a>
+                <a href="#composer" class="btn btn-secondary" data-i18n="hero.btn.compose">Composer mon menu</a>
+            </div>
+            <a class="student-note" href="#student-menu">
+                <span data-i18n="student.note">Étudiants, on pense à vous !</span>
+                <strong data-i18n="student.offer">Menu étudiant · 10 €</strong>
+            </a>
+        </div>
+    </section>
+
+    <!-- Menu Catalog -->
+    <main id="carte" class="menu-catalog">
+        <div class="container">
+            <h2 class="section-title" data-i18n="menu.title">Notre carte</h2>
+            
+            <div class="menu-categories" id="menuCategories">
+                <!-- Categories will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Signature Drinks -->
+    <section class="signature-drinks">
+        <div class="container">
+            <h2 class="section-title" data-i18n="drinks.title">Nos boissons signature</h2>
+            <div class="drinks-grid">
+                <div class="drink-card tilt-card">
+                    <div class="drink-image-container">
+                        <img src="assets/asset-04.webp" alt="Limonade de grenade" class="drink-img">
+                    </div>
+                    <div class="drink-footer">
+                        <span class="drink-name" data-i18n="drinks.grenade">Limonade de grenade</span>
+                        <span class="drink-price">3,00 €</span>
+                    </div>
+                </div>
+                <div class="drink-card tilt-card">
+                    <div class="drink-image-container">
+                        <img src="assets/asset-06.webp" alt="Limonade de poire" class="drink-img">
+                    </div>
+                    <div class="drink-footer">
+                        <span class="drink-name" data-i18n="drinks.poire">Limonade de poire</span>
+                        <span class="drink-price">3,00 €</span>
+                    </div>
+                </div>
+                <div class="drink-card tilt-card">
+                    <div class="drink-image-container">
+                        <img src="assets/asset-03.webp" alt="Limonade de raisin" class="drink-img">
+                    </div>
+                    <div class="drink-footer">
+                        <span class="drink-name" data-i18n="drinks.raisin">Limonade de raisin</span>
+                        <span class="drink-price">3,00 €</span>
+                    </div>
+                </div>
+                <div class="drink-card tilt-card">
+                    <div class="drink-image-container">
+                        <img src="assets/asset-07.webp" alt="Limonade de feijoa" class="drink-img">
+                    </div>
+                    <div class="drink-footer">
+                        <span class="drink-name" data-i18n="drinks.feijoa">Limonade de feijoa</span>
+                        <span class="drink-price">3,00 €</span>
+                    </div>
+                </div>
+                <div class="drink-card tilt-card">
+                    <div class="drink-image-container">
+                        <img src="assets/asset-05.webp" alt="Limonade à l'estragon" class="drink-img">
+                    </div>
+                    <div class="drink-footer">
+                        <span class="drink-name" data-i18n="drinks.estragon">Limonade à l'estragon</span>
+                        <span class="drink-price">3,00 €</span>
+                    </div>
+                </div>
+                <div class="drink-card tilt-card">
+                    <div class="drink-image-container">
+                        <img src="assets/asset-02.webp" alt="Ayran" class="drink-img">
+                    </div>
+                    <div class="drink-footer">
+                        <span class="drink-name" data-i18n="drinks.ayran">Ayran</span>
+                        <span class="drink-price">2,50 €</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Composer -->
+    <section id="composer" class="menu-composer">
+        <div class="container">
+            <h2 class="section-title" data-i18n="composer.title">Composer mon menu</h2>
+            <div class="composer-intro">
+                <p data-i18n="composer.intro">Personnalisez votre repas selon vos goûts.</p>
+                <div id="composerChoices" class="composer-choices"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section id="concept" class="concept">
+        <div class="container">
+            <h2 class="section-title" data-i18n="concept.title">Notre concept</h2>
+            <div class="concept-content">
+                <div class="concept-text">
+                    <h3 data-i18n="concept.values">Nos valeurs</h3>
+                    <ul>
+                        <li data-i18n="concept.value1">L'hospitalité</li>
+                        <li data-i18n="concept.value2">La qualité</li>
+                        <li data-i18n="concept.value3">Les traditions familiales</li>
+                        <li data-i18n="concept.value4">L'élégance</li>
+                        <li data-i18n="concept.value5">L'accessibilité</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo-footer">
+                    <img src="assets/asset-10.webp" alt="M'RESTO Logo" class="logo-img footer-logo-img">
+                </div>
+                <p class="footer-text" data-i18n="footer.copyright">© 2026 M'RESTO. Tous droits réservés.</p>
+                <p class="footer-text education-notice" data-i18n="footer.education">Projet pédagogique NurTech — démonstration.</p>
+                <p class="footer-text footer-demo-links"><a href="kitchen.html" class="footer-kitchen-link" data-i18n="footer.kitchen">Espace cuisine (démo · code 2026)</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Customization Modal -->
+    <div id="cartModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+        <div class="modal-container">
+            <header class="modal-header">
+                <h2 id="cartModalTitle" data-i18n="cart.customize">Personnaliser</h2>
+                <button class="modal-close" aria-label="Fermer">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div id="ingredientPreview" class="ingredient-preview" hidden></div>
+                <form id="customizationForm">
+                    <input type="hidden" id="customItemId" name="item_id">
+                    <input type="hidden" id="customItemName" name="item_name">
+                    
+                    <!-- Format Selection -->
+                    <div class="form-group" id="formatGroup">
+                        <label data-i18n="cart.format">Format</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="format" value="solo" checked>
+                                <span data-i18n="cart.format.solo">Solo</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="format" value="menu">
+                                <span data-i18n="cart.format.menu">Menu</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Bread Selection -->
+                    <div class="form-group hidden" id="breadGroup">
+                        <label for="breadSelect" data-i18n="cart.bread">Pain</label>
+                        <select id="breadSelect" name="bread">
+                            <option value="" data-i18n="cart.bread.default">Choisir le pain</option>
+                        </select>
+                    </div>
+
+                    <!-- Meat Selection (for tacos) -->
+                    <div class="form-group hidden" id="meatGroup">
+                        <label data-i18n="cart.meat">Viande(s) <span id="meatRequired" class="required-mark">*</span></label>
+                        <div class="checkbox-group" id="meatOptions"></div>
+                        <small id="meatHelp" class="form-help"></small>
+                    </div>
+
+                    <!-- Mandatory Variant -->
+                    <div class="form-group hidden" id="variantGroup">
+                        <label for="variantSelect" data-i18n="cart.variant">Variante <span class="required-mark">*</span></label>
+                        <select id="variantSelect" name="variant">
+                            <option value="" data-i18n="cart.variant.default">Choisir la variante</option>
+                        </select>
+                    </div>
+
+                    <!-- Drink Selection (for Menu format) -->
+                    <div class="form-group hidden" id="drinkGroup">
+                        <label for="drinkSelect" data-i18n="cart.drink">Boisson <span class="required-mark">*</span></label>
+                        <select id="drinkSelect" name="drink">
+                            <option value="" data-i18n="cart.drink.default">Choisir une boisson</option>
+                        </select>
+                    </div>
+
+                    <!-- Sauces Selection -->
+                    <div class="form-group hidden" id="saucesGroup">
+                        <label data-i18n="cart.sauces">Sauces <span id="saucesHelp" class="form-help"></span></label>
+                        <div class="checkbox-group" id="saucesOptions"></div>
+                    </div>
+
+                    <!-- Supplements Selection -->
+                    <div class="form-group hidden" id="supplementsGroup">
+                        <label data-i18n="cart.supplements">Suppléments</label>
+                        <p class="form-help fries-included-help" id="friesIncludedHelp" hidden></p>
+                        <div class="checkbox-group" id="supplementsOptions"></div>
+                        <label class="checkbox-label no-onions-option" id="noOnionsLabel" hidden>
+                            <input type="checkbox" id="noOnionsCheck" name="no_onions" value="1">
+                            <span data-i18n="cart.noOnions">Sans oignons</span>
+                        </label>
+                    </div>
+
+                    <!-- Portions -->
+                    <div class="form-group" id="portionsGroup">
+                        <label for="portionsInput" data-i18n="cart.portions">Portions</label>
+                        <input type="number" id="portionsInput" name="portions" value="1" min="1" max="20">
+                    </div>
+
+                    <!-- Tiramisu Flavor (special case) -->
+                    <div class="form-group hidden" id="tiramisuGroup">
+                        <label for="tiramisuFlavor" data-i18n="cart.tiramisuFlavor">Saveur <span class="required-mark">*</span></label>
+                        <select id="tiramisuFlavor" name="tiramisu_flavor">
+                            <option value="" data-i18n="cart.tiramisuFlavor.default">Choisir la saveur</option>
+                        </select>
+                    </div>
+
+                    <!-- Student Menu Main Dish -->
+                    <div class="form-group hidden" id="studentGroup">
+                        <label for="studentMainDish" data-i18n="cart.studentMain">Plat principal <span class="required-mark">*</span></label>
+                        <select id="studentMainDish" name="main_dish">
+                            <option value="" data-i18n="cart.studentMain.default">Choisir le plat</option>
+                        </select>
+                    </div>
+
+                    <!-- Error Display -->
+                    <div id="customError" class="custom-error hidden" role="alert"></div>
+
+                    <!-- Price Display -->
+                    <div class="custom-price">
+                        <span data-i18n="cart.unitPrice">Prix unitaire</span>
+                        <span id="customUnitPrice">0,00 €</span>
+                    </div>
+                    <div class="custom-price total">
+                        <span data-i18n="cart.lineTotal">Total ligne</span>
+                        <span id="customLineTotal">0,00 €</span>
+                    </div>
+                </form>
+            </div>
+            <footer class="modal-footer">
+                <button class="btn btn-secondary modal-cancel" data-i18n="cart.cancel">Annuler</button>
+                <button class="btn btn-primary modal-confirm" data-i18n="cart.addToCart">Ajouter au panier</button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <aside id="cartSidebar" class="cart-sidebar" role="complementary" aria-label="Panier">
+        <div class="cart-header">
+            <h2 data-i18n="cart.title">Mon panier</h2>
+            <button class="cart-close" aria-label="Fermer le panier">&times;</button>
+        </div>
+        <div class="cart-body">
+            <ul id="cartItems" class="cart-items"></ul>
+            <div id="cartEmpty" class="cart-empty" data-i18n="cart.empty">Votre panier est vide</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="cart-subtotal">
+                    <span data-i18n="cart.subtotal">Sous-total</span>
+                    <span id="cartSubtotal">0,00 €</span>
+                </div>
+                <div class="cart-total">
+                    <span data-i18n="cart.total">Total</span>
+                    <span id="cartTotal">0,00 €</span>
+                </div>
+            </div>
+            <div class="cart-actions">
+                <button class="btn btn-secondary cart-clear" data-i18n="cart.clear">Vider</button>
+                <button class="btn btn-primary cart-checkout" data-i18n="cart.checkout">Commander</button>
+            </div>
+        </div>
+    </aside>
+    <div id="cartBackdrop" class="cart-backdrop"></div>
+
+    <!-- Checkout / Order Channel Modal -->
+    <div id="checkoutModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <div class="modal-container modal-large">
+            <header class="modal-header">
+                <h2 id="checkoutTitle" data-i18n="checkout.title">Finaliser la commande</h2>
+                <button class="modal-close" aria-label="Fermer">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="checkout-summary">
+                    <h3 data-i18n="checkout.summary">Récapitulatif</h3>
+                    <div id="checkoutItems"></div>
+                    <div class="checkout-total">
+                        <span data-i18n="checkout.total">Total</span>
+                        <span id="checkoutTotal">0,00 €</span>
+                    </div>
+                </div>
+                <div class="checkout-customer" id="checkoutCustomerForm">
+                    <h3 data-i18n="checkout.detailsTitle">Informations de commande</h3>
+                    <div class="checkout-fields">
+                        <div class="form-group">
+                            <label for="customerName" data-i18n="checkout.customerName">Nom (optionnel)</label>
+                            <input type="text" id="customerName" maxlength="120" autocomplete="name" placeholder="Ex. Karim">
+                        </div>
+                        <div class="form-group">
+                            <span class="field-label" data-i18n="checkout.fulfillmentLabel">Mode de retrait</span>
+                            <div class="radio-group fulfillment-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="fulfillment" value="pickup" checked>
+                                    <span data-i18n="checkout.pickup">À emporter / Sur place</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="fulfillment" value="delivery">
+                                    <span data-i18n="checkout.delivery">Livraison (démo)</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group hidden" id="deliveryAddressGroup">
+                            <label for="deliveryAddress" data-i18n="checkout.address">Adresse de livraison <span class="required-mark">*</span></label>
+                            <input type="text" id="deliveryAddress" maxlength="250" autocomplete="street-address" placeholder="Ex. 12 Rue Crébillon, Nantes">
+                        </div>
+                        <div class="form-group">
+                            <label for="orderComment" data-i18n="checkout.comment">Commentaire / allergies (optionnel)</label>
+                            <textarea id="orderComment" rows="2" maxlength="500" placeholder="Ex. Bien cuit, sans piment..."></textarea>
+                        </div>
+                    </div>
+                    <div id="checkoutError" class="custom-error hidden" role="alert"></div>
+                </div>
+                <div class="checkout-channels">
+                    <h3 data-i18n="checkout.channelTitle">Choisir le canal de commande</h3>
+                    <div class="channel-options">
+                        <button class="channel-btn" data-channel="telegram">
+                            <svg class="channel-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M17.894 8.221 15.925 17.5c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.334-.373-.12l-6.87 4.326-2.96-.924c-.645-.203-.658-.645.135-.953l11.566-4.459c.537-.194 1.006.131.833.939Z"/></svg>
+                            <span data-i18n="checkout.telegram">Commander via Telegram</span>
+                            <small data-i18n="checkout.telegramDesc">Pour projet éducatif NurTech</small>
+                        </button>
+                        <button class="channel-btn" data-channel="whatsapp">
+                            <svg class="channel-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#25D366" stroke="#fff" stroke-width="1.25" stroke-linejoin="round" d="M12 1.3a10.5 10.5 0 0 0-9.08 15.77L1.3 22.7l5.8-1.52A10.5 10.5 0 1 0 12 1.3Z"/><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.466-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.471.099-.174.05-.371-.025-.52-.075-.149-.669-1.611-.916-2.207-.247-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z"/></svg>
+                            <span data-i18n="checkout.whatsapp">Commander via WhatsApp</span>
+                            <small data-i18n="checkout.whatsappDesc">Pour futur restaurant réel</small>
+                        </button>
+                    </div>
+                </div>
+                <div id="checkoutPreview" class="checkout-preview hidden">
+                    <h3 data-i18n="checkout.preview">Message prêt à envoyer</h3>
+                    <textarea id="orderMessage" readonly></textarea>
+                    <div class="preview-actions">
+                        <button class="btn btn-secondary" id="copyOrder" data-i18n="checkout.copy">Copier</button>
+                        <button class="btn btn-primary" id="openChannel" data-i18n="checkout.open">Ouvrir</button>
+                    </div>
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button class="btn btn-secondary modal-cancel" data-i18n="checkout.back">Retour</button>
+            </footer>
+        </div>
+    </div>
+
+    <script src="demo-api.js?v=1.2.0"></script>
+    <script src="scripts.js?v=1.2.0"></script>
+    <script src="final-utils.js?v=1.2.0"></script>
+    <script src="composer.js?v=1.2.0"></script>
+</body>
+</html>
